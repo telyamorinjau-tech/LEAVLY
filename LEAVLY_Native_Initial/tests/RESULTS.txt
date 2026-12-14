@@ -1,0 +1,7 @@
+Swift domain: 12 assertions passed (swiftc on Linux).
+Kotlin domain: 12 assertions passed (kotlinc/JVM).
+Swift source: syntax parse passed (not SDK typecheck).
+Python Appium smoke: syntax check passed (not executed).
+Locator registry: no duplicate IDs within each platform.
+Android APK and iOS simulator builds: not compiled.
+Physical device testing: not performed.

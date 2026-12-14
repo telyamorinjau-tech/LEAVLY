@@ -1,0 +1,19 @@
+name: LEAVLY
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+targets:
+  LEAVLY:
+    type: application
+    platform: iOS
+    sources: [LEAVLY]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leavly.demo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: LEAVLY
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"

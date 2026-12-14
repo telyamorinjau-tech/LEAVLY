@@ -1,0 +1,5 @@
+import SwiftUI
+struct WalletView:View{let vm:WalletViewModel
+@State private var recipient="";@State private var amount="";@State private var pto=false;@State private var confirm=false
+var body:some View{Form{Section("Recipient"){ForEach(vm.state.employees.filter{$0.id != vm.state.current}){e in Button{recipient=e.id}label:{HStack{Text(e.name);Spacer();Image(systemName:recipient==e.id ? "checkmark.circle.fill":"circle")}}.accessibilityIdentifier(WalletIDs.recipient(e.id))}};Section("Transfer"){Toggle("Donate PTO instead of money",isOn:$pto).accessibilityIdentifier(WalletIDs.PTO);TextField(pto ? "Hours":"Amount (cents)",text:$amount).keyboardType(.numberPad).accessibilityIdentifier(WalletIDs.AMOUNT);Button("Review transfer"){confirm=true}.buttonStyle(.glassProminent).disabled(recipient.isEmpty).accessibilityIdentifier(WalletIDs.SEND)}}.navigationTitle("Wallet").confirmationDialog("Confirm transfer?",isPresented:$confirm){Button("Confirm"){vm.transfer(to:recipient,amount:amount,pto:pto)}.accessibilityIdentifier(WalletIDs.CONFIRM)}message:{Text(pto ? "Donate \(amount) hours?":"Send \(amount) demo cents?")}}
+}

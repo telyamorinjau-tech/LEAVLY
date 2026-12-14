@@ -1,0 +1,47 @@
+screenId,nodeId,elementType,automationId,locatorStrategy,locatorValue,supportedActions,targetScreenId,platform
+dashboard,,control or label,dashboard_home_pto_balance,accessibility id,dashboard_home_pto_balance,verify,,ios
+dashboard,,control or label,dashboard_home_pto_balance,id,dashboard_home_pto_balance,verify,,android
+dashboard,,control or label,dashboard_home_wallet_balance,accessibility id,dashboard_home_wallet_balance,verify,,ios
+dashboard,,control or label,dashboard_home_wallet_balance,id,dashboard_home_wallet_balance,verify,,android
+marketplace,,control or label,marketplace_create_input_hours,accessibility id,marketplace_create_input_hours,input;verify,,ios
+marketplace,,control or label,marketplace_create_input_hours,id,marketplace_create_input_hours,input;verify,,android
+marketplace,,control or label,marketplace_create_input_rate,accessibility id,marketplace_create_input_rate,input;verify,,ios
+marketplace,,control or label,marketplace_create_input_rate,id,marketplace_create_input_rate,input;verify,,android
+marketplace,,control or label,marketplace_create_toggle_anonymous,accessibility id,marketplace_create_toggle_anonymous,tap;verify,,ios
+marketplace,,control or label,marketplace_create_toggle_anonymous,id,marketplace_create_toggle_anonymous,tap;verify,,android
+marketplace,,control or label,marketplace_create_btn_submit,accessibility id,marketplace_create_btn_submit,tap;verify,,ios
+marketplace,,control or label,marketplace_create_btn_submit,id,marketplace_create_btn_submit,tap;verify,,android
+marketplace,,control or label,marketplace_purchase_btn_confirm,accessibility id,marketplace_purchase_btn_confirm,tap;verify,,ios
+marketplace,,control or label,marketplace_purchase_btn_confirm,id,marketplace_purchase_btn_confirm,tap;verify,,android
+marketplace,,dynamic element,marketplace_listing_btn_buy_{recordId},accessibility id,marketplace_listing_btn_buy_{recordId},tap;verify,,ios
+marketplace,,dynamic element,marketplace_listing_btn_buy_{recordId},id,marketplace_listing_btn_buy_{recordId},tap;verify,,android
+marketplace,,dynamic element,marketplace_listing_btn_cancel_{recordId},accessibility id,marketplace_listing_btn_cancel_{recordId},tap;verify,,ios
+marketplace,,dynamic element,marketplace_listing_btn_cancel_{recordId},id,marketplace_listing_btn_cancel_{recordId},tap;verify,,android
+wallet,,control or label,wallet_transfer_toggle_pto,accessibility id,wallet_transfer_toggle_pto,tap;verify,,ios
+wallet,,control or label,wallet_transfer_toggle_pto,id,wallet_transfer_toggle_pto,tap;verify,,android
+wallet,,control or label,wallet_transfer_input_amount,accessibility id,wallet_transfer_input_amount,input;verify,,ios
+wallet,,control or label,wallet_transfer_input_amount,id,wallet_transfer_input_amount,input;verify,,android
+wallet,,control or label,wallet_transfer_btn_send,accessibility id,wallet_transfer_btn_send,tap;verify,,ios
+wallet,,control or label,wallet_transfer_btn_send,id,wallet_transfer_btn_send,tap;verify,,android
+wallet,,control or label,wallet_transfer_btn_confirm,accessibility id,wallet_transfer_btn_confirm,tap;verify,,ios
+wallet,,control or label,wallet_transfer_btn_confirm,id,wallet_transfer_btn_confirm,tap;verify,,android
+wallet,,dynamic element,wallet_transfer_recipient_{recordId},accessibility id,wallet_transfer_recipient_{recordId},tap;verify,,ios
+wallet,,dynamic element,wallet_transfer_recipient_{recordId},id,wallet_transfer_recipient_{recordId},tap;verify,,android
+activity,,dynamic element,activity_history_receipt_{recordId},accessibility id,activity_history_receipt_{recordId},verify,,ios
+activity,,dynamic element,activity_history_receipt_{recordId},id,activity_history_receipt_{recordId},verify,,android
+settings,,control or label,settings_demo_btn_reset,accessibility id,settings_demo_btn_reset,tap;verify,,ios
+settings,,control or label,settings_demo_btn_reset,id,settings_demo_btn_reset,tap;verify,,android
+settings,,control or label,settings_reset_btn_confirm,accessibility id,settings_reset_btn_confirm,tap;verify,,ios
+settings,,control or label,settings_reset_btn_confirm,id,settings_reset_btn_confirm,tap;verify,,android
+settings,,dynamic element,settings_demo_user_{recordId},accessibility id,settings_demo_user_{recordId},tap;verify,,ios
+settings,,dynamic element,settings_demo_user_{recordId},id,settings_demo_user_{recordId},tap;verify,,android
+navigation,,tab,navigation_main_tab_dashboard,accessibility id,navigation_main_tab_dashboard,tap,dashboard,ios
+navigation,,tab,navigation_main_tab_dashboard,id,navigation_main_tab_dashboard,tap,dashboard,android
+navigation,,tab,navigation_main_tab_marketplace,accessibility id,navigation_main_tab_marketplace,tap,marketplace,ios
+navigation,,tab,navigation_main_tab_marketplace,id,navigation_main_tab_marketplace,tap,marketplace,android
+navigation,,tab,navigation_main_tab_wallet,accessibility id,navigation_main_tab_wallet,tap,wallet,ios
+navigation,,tab,navigation_main_tab_wallet,id,navigation_main_tab_wallet,tap,wallet,android
+navigation,,tab,navigation_main_tab_activity,accessibility id,navigation_main_tab_activity,tap,activity,ios
+navigation,,tab,navigation_main_tab_activity,id,navigation_main_tab_activity,tap,activity,android
+navigation,,tab,navigation_main_tab_settings,accessibility id,navigation_main_tab_settings,tap,settings,ios
+navigation,,tab,navigation_main_tab_settings,id,navigation_main_tab_settings,tap,settings,android
