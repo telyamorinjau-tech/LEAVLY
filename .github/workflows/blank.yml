@@ -1,0 +1,28 @@
+name: Native Build Check
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Android tools
+        run: |
+          java -version
+          gradle --version
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - name: Check iOS tools
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          swift --version
