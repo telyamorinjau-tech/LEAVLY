@@ -30,7 +30,7 @@ jobs:
           path: LEAVLY_Native_Initial/android/app/build/outputs/apk/debug/*.apk
 
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
