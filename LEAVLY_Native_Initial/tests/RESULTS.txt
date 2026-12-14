@@ -1,7 +1,7 @@
-Swift domain: 12 assertions passed (swiftc on Linux).
-Kotlin domain: 12 assertions passed (kotlinc/JVM).
-Swift source: syntax parse passed (not SDK typecheck).
-Python Appium smoke: syntax check passed (not executed).
-Locator registry: no duplicate IDs within each platform.
-Android APK and iOS simulator builds: not compiled.
-Physical device testing: not performed.
+Kotlin domain: 19 assertions passed (12 existing + 7 dollar parser checks).
+Swift domain: 19 assertions passed (12 existing + 7 dollar parser checks).
+Swift source: syntax parse passed (Linux, not Apple SDK typecheck).
+Locator registry: 65 entries; no duplicate IDs per platform.
+Android 0.3.0 native UI compilation: not executed; Android SDK/Gradle unavailable locally.
+iOS 0.3.0 native UI compilation: not executed; Xcode unavailable locally.
+Device/Appium/visual testing: not performed. No APK or IPA generated for this revision.

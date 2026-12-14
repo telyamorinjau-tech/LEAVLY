@@ -4,13 +4,13 @@ dashboard,,control or label,dashboard_home_pto_balance,id,dashboard_home_pto_bal
 dashboard,,control or label,dashboard_home_wallet_balance,accessibility id,dashboard_home_wallet_balance,verify,,ios
 dashboard,,control or label,dashboard_home_wallet_balance,id,dashboard_home_wallet_balance,verify,,android
 marketplace,,control or label,marketplace_create_input_hours,accessibility id,marketplace_create_input_hours,input;verify,,ios
-marketplace,,control or label,marketplace_create_input_hours,id,marketplace_create_input_hours,input;verify,,android
+sell,,control or label,marketplace_create_input_hours,id,marketplace_create_input_hours,input;verify,,android
 marketplace,,control or label,marketplace_create_input_rate,accessibility id,marketplace_create_input_rate,input;verify,,ios
-marketplace,,control or label,marketplace_create_input_rate,id,marketplace_create_input_rate,input;verify,,android
+sell,,control or label,marketplace_create_input_rate,id,marketplace_create_input_rate,input;verify,,android
 marketplace,,control or label,marketplace_create_toggle_anonymous,accessibility id,marketplace_create_toggle_anonymous,tap;verify,,ios
-marketplace,,control or label,marketplace_create_toggle_anonymous,id,marketplace_create_toggle_anonymous,tap;verify,,android
+sell,,control or label,marketplace_create_toggle_anonymous,id,marketplace_create_toggle_anonymous,tap;verify,,android
 marketplace,,control or label,marketplace_create_btn_submit,accessibility id,marketplace_create_btn_submit,tap;verify,,ios
-marketplace,,control or label,marketplace_create_btn_submit,id,marketplace_create_btn_submit,tap;verify,,android
+sell,,control or label,marketplace_create_btn_submit,id,marketplace_create_btn_submit,tap;verify,,android
 marketplace,,control or label,marketplace_purchase_btn_confirm,accessibility id,marketplace_purchase_btn_confirm,tap;verify,,ios
 marketplace,,control or label,marketplace_purchase_btn_confirm,id,marketplace_purchase_btn_confirm,tap;verify,,android
 marketplace,,dynamic element,marketplace_listing_btn_buy_{recordId},accessibility id,marketplace_listing_btn_buy_{recordId},tap;verify,,ios
@@ -45,3 +45,22 @@ navigation,,tab,navigation_main_tab_activity,accessibility id,navigation_main_ta
 navigation,,tab,navigation_main_tab_activity,id,navigation_main_tab_activity,tap,activity,android
 navigation,,tab,navigation_main_tab_settings,accessibility id,navigation_main_tab_settings,tap,settings,ios
 navigation,,tab,navigation_main_tab_settings,id,navigation_main_tab_settings,tap,settings,android
+dashboard,,button,dashboard_home_btn_browse,id,dashboard_home_btn_browse,tap,marketplace,android
+dashboard,,button,dashboard_home_btn_sell,id,dashboard_home_btn_sell,tap,sell,android
+dashboard,,button,dashboard_home_btn_wallet,id,dashboard_home_btn_wallet,tap,wallet,android
+marketplace,,button,navigation_main_tab_sell,id,navigation_main_tab_sell,tap,sell,android
+marketplace,,input,marketplace_browse_input_search,id,marketplace_browse_input_search,input;verify,,android
+marketplace,,filter,marketplace_browse_filter_all,id,marketplace_browse_filter_all,tap;verify,,android
+marketplace,,filter,marketplace_browse_filter_mine,id,marketplace_browse_filter_mine,tap;verify,,android
+dashboard,,button,dashboard_home_btn_browse,accessibility id,dashboard_home_btn_browse,tap,marketplace,ios
+dashboard,,button,dashboard_home_btn_sell,accessibility id,dashboard_home_btn_sell,tap,sell,ios
+dashboard,,button,dashboard_home_btn_wallet,accessibility id,dashboard_home_btn_wallet,tap,wallet,ios
+marketplace,,button,navigation_main_tab_sell,accessibility id,navigation_main_tab_sell,tap,sell,ios
+marketplace,,input,marketplace_browse_input_search,accessibility id,marketplace_browse_input_search,input;verify,,ios
+marketplace,,filter,marketplace_browse_filter_all,accessibility id,marketplace_browse_filter_all,tap;verify,,ios
+marketplace,,filter,marketplace_browse_filter_mine,accessibility id,marketplace_browse_filter_mine,tap;verify,,ios
+dashboard,,button,dashboard_home_btn_activity,id,dashboard_home_btn_activity,tap,activity,android
+dashboard,,button,dashboard_home_btn_activity,accessibility id,dashboard_home_btn_activity,tap,activity,ios
+dashboard,,button,dashboard_home_btn_profile,id,dashboard_home_btn_profile,tap,settings,android
+settings,,toggle,settings_appearance_toggle_dark,id,settings_appearance_toggle_dark,tap;verify,,android
+settings,,toggle,settings_appearance_toggle_dark,accessibility id,settings_appearance_toggle_dark,tap;verify,,ios

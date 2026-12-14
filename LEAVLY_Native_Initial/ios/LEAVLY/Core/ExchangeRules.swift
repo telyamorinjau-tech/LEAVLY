@@ -17,3 +17,12 @@ enum ExchangeRules {
     static func transfer(_ s:ExchangeState,to:String,amount:Int64,pto:Bool)throws->ExchangeState{guard to != s.current,s.employees.contains(where:{$0.id==to}),amount>0,amount<=(pto ? Int64(s.available(s.current)):s.me.cents)else{throw DemoFailure(message:"Invalid recipient, amount or insufficient balance")};var n=s;for i in n.employees.indices{let id=n.employees[i].id;let delta=id==s.current ? -amount : id==to ? amount : 0;if pto{n.employees[i].hours+=Int(delta)}else{n.employees[i].cents+=delta}};n.receipts.append(Receipt(id:UUID().uuidString,text:pto ? "Donated \(amount) hours":"Sent \(demoMoney(amount))"));return n}
 }
 func demoMoney(_ cents:Int64)->String{(Decimal(cents)/100).formatted(.currency(code:"USD"))}
+
+func parseDemoUSD(_ input:String)->Int64? {
+ let value=input.trimmingCharacters(in:.whitespacesAndNewlines)
+ guard value.range(of:"^[0-9]+(\\.[0-9]{1,2})?$",options:.regularExpression) != nil else{return nil}
+ let parts=value.split(separator:".",omittingEmptySubsequences:false)
+ guard let whole=Int64(parts[0]),whole <= (Int64.max-99)/100 else{return nil}
+ let fraction=parts.count==2 ? Int64(String(parts[1])+(parts[1].count==1 ? "0":"")) ?? 0 : 0
+ return whole*100+fraction
+}

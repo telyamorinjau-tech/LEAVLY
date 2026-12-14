@@ -1,8 +1,6 @@
-# LEAVLY — native experimental build
-Fictional sample data only. No network, payroll or real money. Initial native slice: user switching, PTO balances, fixed-price listings, purchases, direct PTO gifts, wallet transfers, transaction history and reset. Remaining flows (auctions, offers, loans, requests, bank, expenses, admin policy, messages, widgets and notifications) are not yet implemented. Figma is deferred.
+# LEAVLY 0.3.0 — native fintech redesign
+Approved visual direction: Revolut-inspired (not eBay). Native Kotlin/Compose and SwiftUI. Default dark appearance with a light-mode switch. Home: paired PTO cards, gradient wallet, quick actions and activity. Market: compact exchange listings and purchase review; sell flow; Payments: demo dollars or direct PTO donation; Activity and More. USD inputs, integer minor-unit arithmetic internally. Sample data only.
 
-- Android: Kotlin, Jetpack Compose, MVVM, local JSON persistence, resource-id tags.
-- iOS: Swift, SwiftUI, MVVM, SwiftData accessed exclusively through SwiftDataService; iOS 26 Liquid Glass.
-- Shared QA locator specification under qa/. Figma node IDs are intentionally null until design mapping. Appium runtime verification is pending.
-- GitHub Actions template under .github/workflows/native-build.yml. Android debug APK, iOS unsigned simulator build. Device IPA requires Apple signing. Existing build-check workflow is not modified.
-- The domain engine is independently testable. Native UI compilation and device testing are not yet verified.
+Existing architecture and transactional rules retained. iOS uses SwiftDataService exclusively for data persistence. Android local JSON store remains unchanged. No production backend or real settlement. Full prototype requirements, Figma mapping and native visual/device validation remain incomplete; see qa/BUILD_3_CHECKLIST.md.
+
+Source revision 0.3.0, build 3. For existing GitHub repo, replace the contents of LEAVLY_Native_Initial/ with this folder; existing .github/workflows/blank.yml at repo root builds both platforms on push. This archive is not an APK or IPA. Do not replace Fred's QA build until native compilation and visual verification pass.

@@ -1,17 +1,28 @@
 package com.leavly.demo.section.dashboard
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.leavly.demo.core.*
-@Composable fun DashboardView(vm:DashboardViewModel){
-    val s=vm.state
-    Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Text("Welcome, ${s.me.name}",style=MaterialTheme.typography.headlineMedium)
-        ElevatedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp)){Text("PTO balance");Text("${s.me.hours} hours",Modifier.testTag(DashboardIDs.PTO),style=MaterialTheme.typography.displaySmall);Text("${s.available(s.current)} available to exchange");Text("${s.me.hours-s.available(s.current)} listed")}}
-        ElevatedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(20.dp)){Text("Demo wallet");Text(money(s.me.cents),Modifier.testTag(DashboardIDs.WALLET),style=MaterialTheme.typography.headlineMedium)}}
-        Text("Experimental demo · no real money")
-    }
+import com.leavly.demo.ui.*
+@Composable private fun QuickAction(label:String,icon:ImageVector,id:String,onClick:()->Unit){Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){FilledTonalIconButton(onClick=onClick,modifier=Modifier.size(50.dp).testTag(id),shape=CircleShape){Icon(icon,contentDescription=label)};Text(label,style=MaterialTheme.typography.labelMedium)}}
+@Composable fun DashboardView(vm:DashboardViewModel,browse:()->Unit,sell:()->Unit,wallet:()->Unit,activity:()->Unit){
+ val s=vm.state
+ Heading("Good morning, ${s.me.name.substringBefore(' ')}","Your time and money, together.")
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){Metric("PTO balance","${s.me.hours} h",Modifier.weight(1f),Modifier.testTag(DashboardIDs.PTO));Metric("Available to exchange","${s.available(s.current)} h",Modifier.weight(1f),alternate=true)}
+ BalancePanel("Demo wallet",money(s.me.cents),Modifier.testTag(DashboardIDs.WALLET),"${s.me.hours-s.available(s.current)} h listed")
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){QuickAction("Buy time",Icons.Default.Add,"dashboard_home_btn_browse",browse);QuickAction("Sell time",Icons.Default.Refresh,"dashboard_home_btn_sell",sell);QuickAction("Send",Icons.Default.Send,"dashboard_home_btn_wallet",wallet);QuickAction("Activity",Icons.Default.List,"dashboard_home_btn_activity",activity)}
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Text("Activity",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);TextButton(onClick=activity){Text("See all")}}
+ Panel{if(s.receipts.isEmpty())SmallLabel("Your exchanges will appear here.");s.receipts.takeLast(3).asReversed().forEach{r->Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){Icon(Icons.Default.List,contentDescription=null,tint=MaterialTheme.colorScheme.primary);Text(r.text)}}}
+ Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Text("Available time",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);TextButton(onClick=browse){Text("See all")}}
+ s.listings.filter{it.owner!=s.current}.take(3).forEach{l->Panel{Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){Icon(Icons.Default.DateRange,contentDescription=null,tint=MaterialTheme.colorScheme.primary,modifier=Modifier.size(32.dp));Column(Modifier.weight(1f)){Text("${l.hours} hours PTO",fontWeight=FontWeight.Bold);SmallLabel("${money(l.rate)} / hour")};Text(money(l.rate*l.hours),fontWeight=FontWeight.Bold)};PrimaryAction("View marketplace",onClick=browse)}}
+ SmallLabel("Sample data · No real money or payroll connection")
 }

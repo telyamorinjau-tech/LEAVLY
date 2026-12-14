@@ -66,7 +66,7 @@
     "platform": "ios"
   },
   {
-    "screenId": "marketplace",
+    "screenId": "sell",
     "nodeId": null,
     "elementType": "control or label",
     "automationId": "marketplace_create_input_hours",
@@ -94,7 +94,7 @@
     "platform": "ios"
   },
   {
-    "screenId": "marketplace",
+    "screenId": "sell",
     "nodeId": null,
     "elementType": "control or label",
     "automationId": "marketplace_create_input_rate",
@@ -122,7 +122,7 @@
     "platform": "ios"
   },
   {
-    "screenId": "marketplace",
+    "screenId": "sell",
     "nodeId": null,
     "elementType": "control or label",
     "automationId": "marketplace_create_toggle_anonymous",
@@ -150,7 +150,7 @@
     "platform": "ios"
   },
   {
-    "screenId": "marketplace",
+    "screenId": "sell",
     "nodeId": null,
     "elementType": "control or label",
     "automationId": "marketplace_create_btn_submit",
@@ -626,5 +626,260 @@
     ],
     "targetScreenId": "settings",
     "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_browse",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_home_btn_browse",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "marketplace",
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_sell",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_home_btn_sell",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "sell",
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_wallet",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_home_btn_wallet",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "wallet",
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "navigation_main_tab_sell",
+    "locatorStrategy": "id",
+    "locatorValue": "navigation_main_tab_sell",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "sell",
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "input",
+    "automationId": "marketplace_browse_input_search",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_browse_input_search",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "filter",
+    "automationId": "marketplace_browse_filter_all",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_browse_filter_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "filter",
+    "automationId": "marketplace_browse_filter_mine",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_browse_filter_mine",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_browse",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_home_btn_browse",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "marketplace",
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_sell",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_home_btn_sell",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "sell",
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_wallet",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_home_btn_wallet",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "wallet",
+    "platform": "ios"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "navigation_main_tab_sell",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "navigation_main_tab_sell",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "sell",
+    "platform": "ios"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "input",
+    "automationId": "marketplace_browse_input_search",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "marketplace_browse_input_search",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "filter",
+    "automationId": "marketplace_browse_filter_all",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "marketplace_browse_filter_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "filter",
+    "automationId": "marketplace_browse_filter_mine",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "marketplace_browse_filter_mine",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_activity",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_home_btn_activity",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "activity",
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_activity",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_home_btn_activity",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "activity",
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "button",
+    "automationId": "dashboard_home_btn_profile",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_home_btn_profile",
+    "supportedActions": [
+      "tap"
+    ],
+    "targetScreenId": "settings",
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "toggle",
+    "automationId": "settings_appearance_toggle_dark",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_appearance_toggle_dark",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "toggle",
+    "automationId": "settings_appearance_toggle_dark",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "settings_appearance_toggle_dark",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
   }
 ]

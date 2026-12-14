@@ -37,3 +37,9 @@ object ExchangeRules {
     }
 }
 fun money(cents:Long)=NumberFormat.getCurrencyInstance(Locale.US).format(cents/100.0)
+
+fun parseUsd(input:String):Long? {
+ val value=input.trim()
+ if(!Regex("[0-9]+(\\.[0-9]{1,2})?").matches(value))return null
+ return try{java.math.BigDecimal(value).movePointRight(2).longValueExact()}catch(_:ArithmeticException){null}
+}
