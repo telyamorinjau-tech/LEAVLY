@@ -18,7 +18,9 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - name: Install SDK 37
-        run: sdkmanager 'platforms;android-37'
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37'
       - name: Configure Firebase
         env:
           FIREBASE_ANDROID_CONFIG: ${{ secrets.LEAVLY_FIREBASE_ANDROID_CONFIG }}
