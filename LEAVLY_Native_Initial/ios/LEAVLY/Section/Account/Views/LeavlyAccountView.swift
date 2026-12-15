@@ -17,9 +17,9 @@ struct LeavlyAccountView: View {
                         TextField("Enter demo code",text:$vm.answer).keyboardType(.numberPad).accessibilityIdentifier("account_demo_input_code")
                         Button("Verify demo profile"){
                             if vm.verifyDemoCode(){savedAlias=vm.alias.trimmingCharacters(in:.whitespacesAndNewlines);finish()}
-                        }.buttonStyle(.glassProminent).accessibilityIdentifier("account_demo_btn_verify")
+                        }.leavlyButton(prominent:true).accessibilityIdentifier("account_demo_btn_verify")
                     }else{
-                        Button("Create demo profile"){vm.beginRegistration()}.buttonStyle(.glassProminent).accessibilityIdentifier("account_demo_btn_register")
+                        Button("Create demo profile"){vm.beginRegistration()}.leavlyButton(prominent:true).accessibilityIdentifier("account_demo_btn_register")
                     }
                 }
             }else{
@@ -27,17 +27,17 @@ struct LeavlyAccountView: View {
                     Text("Welcome back, \(savedAlias)").font(.headline)
                     Button("Unlock with device authentication"){
                         Task{if await vm.authenticate(){finish()}}
-                    }.buttonStyle(.glassProminent).disabled(vm.busy).accessibilityIdentifier("account_demo_btn_login")
+                    }.leavlyButton(prominent:true).disabled(vm.busy).accessibilityIdentifier("account_demo_btn_login")
                     Button("Use Face ID / Touch ID"){
                         Task{if await vm.authenticate(biometricsOnly:true){finish()}}
-                    }.buttonStyle(.glass).disabled(vm.busy).accessibilityIdentifier("account_demo_btn_biometrics")
+                    }.leavlyButton().disabled(vm.busy).accessibilityIdentifier("account_demo_btn_biometrics")
                     Button("Recover demo profile"){
                         Task{if await vm.authenticate(){vm.alias=savedAlias;vm.recovering=true}}
-                    }.buttonStyle(.glass).disabled(vm.busy).accessibilityIdentifier("account_demo_btn_recover")
+                    }.leavlyButton().disabled(vm.busy).accessibilityIdentifier("account_demo_btn_recover")
                 }
             }
             if !vm.error.isEmpty{Text(vm.error).foregroundStyle(.red).accessibilityIdentifier("account_demo_error")}
-            Button("Continue with sample data",action:finish).buttonStyle(.glass).accessibilityIdentifier("account_demo_btn_guest")
+            Button("Continue with sample data",action:finish).leavlyButton().accessibilityIdentifier("account_demo_btn_guest")
             Text("Guest access is intentionally available for fictional sample data. Production Microsoft Entra sign-in is not connected.").font(.caption).foregroundStyle(.secondary)
         }
     }

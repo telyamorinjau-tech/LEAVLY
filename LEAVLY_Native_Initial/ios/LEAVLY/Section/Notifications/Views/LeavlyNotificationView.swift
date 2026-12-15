@@ -9,7 +9,7 @@ struct LeavlyNotificationView:View{
             Text("Notifications").font(.largeTitle.bold())
             Text("Sample activity alerts · no remote push service").foregroundStyle(.secondary)
             Toggle("Unread only",isOn:$onlyUnread).accessibilityIdentifier("notifications_filter_unread")
-            Button("Mark all read"){vm.markAllRead()}.buttonStyle(.glass).accessibilityIdentifier("notifications_btn_read_all")
+            Button("Mark all read"){vm.markAllRead()}.leavlyButton().accessibilityIdentifier("notifications_btn_read_all")
             Button(vm.profile.alerts ? "Disable local alerts":"Enable local alerts"){
                 Task{
                     let employee=vm.state.current
@@ -22,7 +22,7 @@ struct LeavlyNotificationView:View{
                         authorizationMessage=allowed ? "Local alerts enabled.":"Permission denied. Change it in iOS Settings."
                     }catch{authorizationMessage=error.localizedDescription}
                 }
-            }.buttonStyle(.glassProminent).accessibilityIdentifier("notifications_btn_local_alerts")
+            }.leavlyButton(prominent:true).accessibilityIdentifier("notifications_btn_local_alerts")
             if !authorizationMessage.isEmpty{Text(authorizationMessage).font(.caption)}
             let receipts=vm.state.receipts.reversed().filter{!onlyUnread || !vm.extras.readReceiptIDs.contains($0.id)}
             if receipts.isEmpty{ContentUnavailableView("No alerts",systemImage:"bell.slash")}

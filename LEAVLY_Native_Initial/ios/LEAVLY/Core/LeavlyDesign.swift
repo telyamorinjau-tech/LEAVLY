@@ -6,7 +6,7 @@ let leavlyViolet = Color(red:0.22,green:0.20,blue:0.47)
 struct LeavlyPanel<Content:View>:View {
  @Environment(\.colorScheme) private var scheme
  @ViewBuilder var content:()->Content
- var body:some View{VStack(alignment:.leading,spacing:12,content:content).padding(16).frame(maxWidth:.infinity,alignment:.leading).background(scheme == .dark ? Color(red:0.08,green:0.16,blue:0.22):Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:20)).glassEffect(.regular,in:.rect(cornerRadius:20))}
+ var body:some View{VStack(alignment:.leading,spacing:12,content:content).padding(16).frame(maxWidth:.infinity,alignment:.leading).background(scheme == .dark ? Color(red:0.08,green:0.16,blue:0.22):Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:20)).leavlyGlass()}
 }
 struct LeavlyMetric:View{@Environment(\.accessibilityReduceMotion) private var reduceMotion;let label:String;let value:String;var id:String="";var alternate=false
  var body:some View{VStack(alignment:.leading,spacing:9){Text(label).font(.subheadline).foregroundStyle(.white.opacity(0.8));Text(value).contentTransition(.numericText()).animation(reduceMotion ? nil : .easeInOut(duration:0.35),value:value).font(.system(size:30,weight:.bold)).monospacedDigit().foregroundStyle(.white).accessibilityIdentifier(id)}.padding(16).frame(maxWidth:.infinity,alignment:.leading).background(LinearGradient(colors:alternate ? [Color(red:0.09,green:0.22,blue:0.36),leavlyViolet]:[leavlyDeep,Color(red:0.03,green:0.35,blue:0.36)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:18))}}

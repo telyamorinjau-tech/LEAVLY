@@ -10,9 +10,9 @@ struct LeavlyProfileView:View{
             TextField("Display nickname",text:$name).accessibilityIdentifier("settings_profile_input_name")
             Button("Save nickname"){
                 var p=vm.profile;p.displayName=String(name.trimmingCharacters(in:.whitespacesAndNewlines).prefix(60));vm.saveProfile(p)
-            }.buttonStyle(.glass).accessibilityIdentifier("settings_profile_btn_save")
+            }.leavlyButton().accessibilityIdentifier("settings_profile_btn_save")
             Toggle("Follow system appearance",isOn:$systemAppearance).accessibilityIdentifier("settings_appearance_toggle_system")
-            Button("Lock demo profile"){NotificationCenter.default.post(name:Notification.Name("leavly.lockDemo"),object:nil)}.buttonStyle(.glass).accessibilityIdentifier("settings_profile_btn_lock")
+            Button("Lock demo profile"){NotificationCenter.default.post(name:Notification.Name("leavly.lockDemo"),object:nil)}.leavlyButton().accessibilityIdentifier("settings_profile_btn_lock")
         }.onAppear{name=vm.profile.displayName}.onChange(of:vm.state.current){_,_ in name=vm.profile.displayName}
     }
 }
