@@ -27,7 +27,7 @@ struct LeavlyWidgetView:View{
                 if let wallet=entry.wallet,family == .systemMedium || family == .systemSmall{Text(wallet).font(.caption).privacySensitive()}
                 if let goal=entry.goal,goal>0{ProgressView(value:min(Double(hours)/Double(goal),1));Text("Goal \(goal) h").font(.caption2).privacySensitive()}
             }else{Text("Balances hidden").font(.caption)}
-            if family == .systemMedium{Link("Marketplace",destination:URL(string:"leavly://market")!).font(.caption)}
+            if family == .systemMedium{HStack{Link("Marketplace",destination:URL(string:"leavly://market")!);Button(intent:RefreshLeavlyWidgetIntent()){Image(systemName:"arrow.clockwise").accessibilityLabel("Refresh display")}}.font(.caption)}
         }.containerBackground(.fill.tertiary,for:.widget).widgetURL(URL(string:"leavly://home"))
     }
 }
@@ -60,4 +60,9 @@ struct OpenLeavlyMarketIntent:AppIntent{
         LeavlyTransactionActivity()
         if #available(iOS 18.0, *){LeavlyMarketControl()}
     }
+}
+
+struct RefreshLeavlyWidgetIntent:AppIntent{
+    static let title:LocalizedStringResource="Refresh LEAVLY display"
+    func perform()async throws->some IntentResult{WidgetCenter.shared.reloadTimelines(ofKind:"LeavlyDemoPTO");return .result()}
 }

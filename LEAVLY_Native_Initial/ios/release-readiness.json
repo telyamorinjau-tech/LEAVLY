@@ -35,7 +35,7 @@
       "id": "login_recovery",
       "feature": "Secure login and recovery",
       "status": "partial",
-      "notes": "Persistent demo session, sign-out, configurable biometric lock; real identity and recovery shared deferred.",
+      "notes": "Persistent demo session, sign-out, configurable biometric lock; real identity and recovery shared deferred. No real credentials; Keychain identity integration deferred.",
       "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
@@ -112,7 +112,7 @@
       "id": "widgets",
       "feature": "iOS widgets",
       "status": "partial",
-      "notes": "Home/Lock Screen, StandBy eligible, opt-in privacy and deep links; signed App Groups unverified. Control Center iOS18 source.",
+      "notes": "Home/Lock Screen, StandBy eligible, opt-in privacy and deep links; signed App Groups unverified. Control Center iOS18 source. Interactive refresh-display intent source.",
       "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
@@ -161,7 +161,7 @@
       "id": "shortcuts",
       "feature": "App shortcuts",
       "status": "partial",
-      "notes": "Market, notifications, wallet, activity App Intents; iOS18 Control Center and Action Button placement supported by system, not verified.",
+      "notes": "Market, notifications, wallet, activity App Intents; iOS18 Control Center and Action Button placement supported by system, not verified. Opt-in device-authenticated Siri demo PTO query source.",
       "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {

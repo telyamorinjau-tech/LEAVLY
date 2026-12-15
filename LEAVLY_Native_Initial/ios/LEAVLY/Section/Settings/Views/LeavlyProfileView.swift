@@ -6,6 +6,7 @@ struct LeavlyProfileView:View{
     @AppStorage("leavly.biometricLock") private var biometricLock=false
     @AppStorage("leavly.widgetShare") private var widgetShare=false
     @AppStorage("leavly.watchShare") private var watchShare=false
+    @AppStorage("leavly.siriShare") private var siriShare=false
     @AppStorage("leavly.liveActivityShare") private var liveActivityShare=false
     @State private var remote=LeavlyRemotePush.shared
     @AppStorage("leavly.remotePush") private var remoteEnabled=false
@@ -25,6 +26,7 @@ struct LeavlyProfileView:View{
             if !auth.error.isEmpty{Text(auth.error).font(.caption)}
             Toggle("Show balances in widgets",isOn:$widgetShare).accessibilityIdentifier("settings_widget_share").onChange(of:widgetShare){_,_ in LeavlyCompanionSync.shared.publish(state:vm.state,goal:vm.profile.goalHours)}
             Toggle("Sync balances to Apple Watch",isOn:$watchShare).accessibilityIdentifier("settings_wear_share").onChange(of:watchShare){_,_ in LeavlyCompanionSync.shared.publish(state:vm.state,goal:vm.profile.goalHours)}
+            Toggle("Allow Siri to read demo PTO",isOn:$siriShare).onChange(of:siriShare){_,_ in LeavlyCompanionSync.shared.publish(state:vm.state,goal:vm.profile.goalHours)}.accessibilityIdentifier("settings_siri_share")
             Toggle("Show demo exchange status on Lock Screen",isOn:$liveActivityShare).onChange(of:liveActivityShare){_,enabled in if !enabled{LeavlyLiveActivity.clear()}}.accessibilityIdentifier("settings_live_activity")
             Toggle("Remote push (Firebase)",isOn:Binding(get:{remoteEnabled},set:{value in Task{await remote.toggle(value)}})).accessibilityIdentifier("settings_remote_notifications")
             Text(remote.configured ? "Firebase configured; delivery not verified.":"Remote delivery not configured.").font(.caption)

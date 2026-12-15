@@ -6,7 +6,7 @@ Reference Android Build 8 commit 65c6976. iOS deployment 17; Liquid Glass only o
 - Firebase: optional protected Codemagic variable LEAVLY_FIREBASE_IOS_PLIST_BASE64; script checks bundle ID and project. No live APNs entitlement or key. Simulated local payload control debug only. Production sender/token registry, authenticated identity and remote background delivery not implemented.
 - Account: sample fixture sign-in, consent, local session, optional biometric lock. Demo only. 
 - Test both iOS 17 and 26, iPad, watchOS 10 and current. Exercise lock/signout, widget hidden state and stale watch data, incorrect recipients, full original exchanges, recommendations, analytics, receipts, appearance, Live Activity opt-in, controls and shortcuts.
-- Interactive widget actions and Siri balance queries require further implementation/verification; current widget links and shortcuts navigate only.
+- Interactive refresh-display button and Siri opt-in balance query added; actual widget reload and Siri authentication require runtime verification. No real credentials are collected; Keychain integration for production identity is deferred.
 - Figma/DFD/locator synchronization deferred until UI stable.
 - Do not label a development artifact a release. Release manifest remains gated.
 Official references: https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views

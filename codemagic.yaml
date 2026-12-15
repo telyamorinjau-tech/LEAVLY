@@ -6,6 +6,12 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Pure Swift parity smoke
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
+          swiftc LEAVLY/Core/ExchangeRules.swift LEAVLY/Core/LeavlyExtras.swift Tests/ParitySmoke.swift -o /tmp/leavly-parity-smoke
+          /tmp/leavly-parity-smoke
       - name: Generate Xcode project
         script: |
           set -e
