@@ -21,6 +21,10 @@ import UserNotifications
     func saveProfile(_ value:LeavlyProfile){let id=state.current;updateExtras{$0.profiles[id]=value}}
     func markRead(_ id:String){updateExtras{$0.readReceiptIDs.insert(id)}}
     func markAllRead(){let ids=state.receipts.map(\.id);updateExtras{$0.readReceiptIDs.formUnion(ids)}}
+    func selectEmployee(_ id:String)->Bool{
+        do{state=try service.change{try ExchangeRules.switched($0,id:id)};return true}
+        catch{message=error.localizedDescription;return false}
+    }
     func perform(_ operation:(ExchangeState)throws->ExchangeState){
         let previous=state.receipts.last?.id
         do{

@@ -6,9 +6,16 @@ struct LeavlyLaunchView<Content: View>: View {
     @State private var showSplash = true
     @ViewBuilder var content: () -> Content
 
+    private var testMode:Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("--leavly-ui-test")
+        #else
+        false
+        #endif
+    }
     var body: some View {
         Group {
-            if ProcessInfo.processInfo.arguments.contains("--leavly-ui-test") {
+            if testMode {
                 content()
             } else if showSplash {
                 LeavlySplashView()
@@ -19,10 +26,6 @@ struct LeavlyLaunchView<Content: View>: View {
                             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { showSplash = false }
                         } catch { }
                     }
-            } else if !onboardingComplete {
-                LeavlyOnboardingView {
-                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { onboardingComplete = true }
-                }
             } else {
                 content()
             }

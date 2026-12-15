@@ -1,44 +1,43 @@
 import SwiftUI
-struct LeavlyAccountView: View {
-    @State private var vm=LeavlyAccountViewModel()
-    @AppStorage("leavly.demoAlias") private var savedAlias=""
-    var finish:()->Void
+struct LeavlyAccountView:View{
+    var finish:(String)->Void
+    @State private var stage=0
+    @State private var email=""
+    @State private var consent=false
+    @State private var employee=""
+    @State private var error=""
+    private let fixtures=["ava@example.com":"ava","leo@example.com":"leo","maya@example.com":"maya"]
     var body:some View{
         LeavlyScreen{
-            Image("LeavlyBrandMark").resizable().scaledToFit().frame(width:76,height:76).clipShape(RoundedRectangle(cornerRadius:18)).accessibilityHidden(true)
-            Text("Welcome to LEAVLY").font(.largeTitle.bold())
-            Text("Local demo account. No employee identity, email verification or real payroll connection.").foregroundStyle(.secondary)
-            if savedAlias.isEmpty || vm.recovering {
-                LeavlyPanel{
-                    Text("Create a demo profile").font(.headline)
-                    TextField("Fictional display name",text:$vm.alias).textContentType(.nickname).accessibilityIdentifier("account_demo_input_alias")
-                    if vm.registering{
-                        Text("On-device demonstration code: \(vm.challenge)").font(.headline).accessibilityIdentifier("account_demo_code")
-                        TextField("Enter demo code",text:$vm.answer).keyboardType(.numberPad).accessibilityIdentifier("account_demo_input_code")
-                        Button("Verify demo profile"){
-                            if vm.verifyDemoCode(){savedAlias=vm.alias.trimmingCharacters(in:.whitespacesAndNewlines);finish()}
-                        }.leavlyButton(prominent:true).accessibilityIdentifier("account_demo_btn_verify")
-                    }else{
-                        Button("Create demo profile"){vm.beginRegistration()}.leavlyButton(prominent:true).accessibilityIdentifier("account_demo_btn_register")
-                    }
+            HStack{Image("LeavlyBrandMark").resizable().scaledToFit().frame(width:60,height:60);Text("leavly.").font(.largeTitle.bold())}
+            if stage>0{Button("Back"){stage -= 1;error=""}.accessibilityIdentifier("onboarding_btn_back")}
+            if stage==0{
+                Text("Make your time work for you.").font(.largeTitle.bold())
+                Text("Exchange time, support coworkers and make the most of your employee benefits.")
+                Button("Get started"){stage=1}.leavlyButton(prominent:true).accessibilityIdentifier("onboarding_btn_get_started")
+                Button("Demo sign in"){stage=2}.leavlyButton().accessibilityIdentifier("onboarding_btn_sign_in")
+            }else if stage==1{
+                LeavlyOnboardingView{stage=2}.frame(minHeight:520)
+            }else if stage==2{
+                Text("Choose a sample employee").font(.largeTitle.bold())
+                Text("Demo identity only. Do not enter real company credentials.")
+                TextField("Sample employee email",text:$email).textInputAutocapitalization(.never).keyboardType(.emailAddress).accessibilityIdentifier("auth_input_email")
+                ForEach(fixtures.keys.sorted(),id:\.self){key in
+                    Button(key){email=key;error=""}.leavlyButton().accessibilityIdentifier("auth_demo_employee_\(fixtures[key] ?? "")")
                 }
+                Button("Continue with sample account"){
+                    if let id=fixtures[email.trimmingCharacters(in:.whitespacesAndNewlines).lowercased()]{employee=id;consent=false;stage=3}
+                    else{error="Choose one of the listed sample accounts."}
+                }.leavlyButton(prominent:true).disabled(email.isEmpty).accessibilityIdentifier("auth_btn_continue")
             }else{
-                LeavlyPanel{
-                    Text("Welcome back, \(savedAlias)").font(.headline)
-                    Button("Unlock with device authentication"){
-                        Task{if await vm.authenticate(){finish()}}
-                    }.leavlyButton(prominent:true).disabled(vm.busy).accessibilityIdentifier("account_demo_btn_login")
-                    Button("Use Face ID / Touch ID"){
-                        Task{if await vm.authenticate(biometricsOnly:true){finish()}}
-                    }.leavlyButton().disabled(vm.busy).accessibilityIdentifier("account_demo_btn_biometrics")
-                    Button("Recover demo profile"){
-                        Task{if await vm.authenticate(){vm.alias=savedAlias;vm.recovering=true}}
-                    }.leavlyButton().disabled(vm.busy).accessibilityIdentifier("account_demo_btn_recover")
-                }
+                Text("You're almost there").font(.largeTitle.bold())
+                Text(email).font(.headline)
+                Text("Balances and transactions are simulated. No real PTO, money or payroll changes occur.")
+                Toggle("I understand this is a demo.",isOn:$consent).accessibilityIdentifier("auth_checkbox_demo_consent")
+                Button("Enter LEAVLY"){finish(employee)}.leavlyButton(prominent:true).disabled(!consent).accessibilityIdentifier("auth_btn_enter")
             }
-            if !vm.error.isEmpty{Text(vm.error).foregroundStyle(.red).accessibilityIdentifier("account_demo_error")}
-            Button("Continue with sample data",action:finish).leavlyButton().accessibilityIdentifier("account_demo_btn_guest")
-            Text("Guest access is intentionally available for fictional sample data. Production Microsoft Entra sign-in is not connected.").font(.caption).foregroundStyle(.secondary)
+            if !error.isEmpty{Text(error).foregroundStyle(.red).accessibilityIdentifier("auth_status_message")}
+            Text("Local sample data only. No real employee authentication.").font(.caption).foregroundStyle(.secondary)
         }
     }
 }
