@@ -1,0 +1,182 @@
+{
+  "version": "0.4.0",
+  "platform": "iOS",
+  "scope": "Consolidated approved upgrade; Android equivalents tracked on separate branch. Rows group related requirements and acceptance deliverables, not a claim of 25 product features.",
+  "requirements": [
+    {
+      "id": "branding",
+      "feature": "Final approved logo and app icon",
+      "status": "partial",
+      "notes": "Provisional SF Symbol leaf only",
+      "evidence": ""
+    },
+    {
+      "id": "splash",
+      "feature": "Animated branded splash",
+      "status": "partial",
+      "notes": "Source exists; runtime unverified and final brand pending",
+      "evidence": ""
+    },
+    {
+      "id": "onboarding",
+      "feature": "Cinematic onboarding",
+      "status": "partial",
+      "notes": "Three pages exist; runtime and design acceptance pending",
+      "evidence": ""
+    },
+    {
+      "id": "registration",
+      "feature": "Registration and verification",
+      "status": "pending",
+      "notes": "No flow; Microsoft Entra required for real employee authentication",
+      "evidence": ""
+    },
+    {
+      "id": "login_recovery",
+      "feature": "Secure login and recovery",
+      "status": "pending",
+      "notes": "No flow; demo session and real identity must be clearly differentiated",
+      "evidence": ""
+    },
+    {
+      "id": "liquid_glass",
+      "feature": "Native iOS Liquid Glass UI",
+      "status": "partial",
+      "notes": "Initial buttons and existing baseline; full screen audit pending",
+      "evidence": ""
+    },
+    {
+      "id": "dashboard",
+      "feature": "Enhanced dashboard",
+      "status": "partial",
+      "notes": "Baseline dashboard and initial motion only",
+      "evidence": ""
+    },
+    {
+      "id": "balances",
+      "feature": "Live animated PTO and wallet balances",
+      "status": "partial",
+      "notes": "Dashboard numeric transitions present; full flows unverified",
+      "evidence": ""
+    },
+    {
+      "id": "transaction_motion",
+      "feature": "Transaction-specific animations",
+      "status": "pending",
+      "notes": "No dedicated transaction motion",
+      "evidence": ""
+    },
+    {
+      "id": "push",
+      "feature": "APNs push notifications",
+      "status": "pending",
+      "notes": "Requires signing, entitlements and provider/backend integration",
+      "evidence": ""
+    },
+    {
+      "id": "notification_center",
+      "feature": "Interactive notification center",
+      "status": "pending",
+      "notes": "No center implementation",
+      "evidence": ""
+    },
+    {
+      "id": "haptics",
+      "feature": "Haptic feedback and microinteractions",
+      "status": "partial",
+      "notes": "Dashboard actions only",
+      "evidence": ""
+    },
+    {
+      "id": "biometrics",
+      "feature": "Face ID / biometric authentication",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "pto_goals",
+      "feature": "PTO savings goals",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "analytics",
+      "feature": "Transaction analytics",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "widgets",
+      "feature": "iOS widgets",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "marketplace_payments",
+      "feature": "Enhanced marketplace and payments",
+      "status": "pending",
+      "notes": "Baseline functionality only; enhancements pending",
+      "evidence": ""
+    },
+    {
+      "id": "receipts",
+      "feature": "Transaction details and shareable receipts",
+      "status": "pending",
+      "notes": "Baseline activity only; enhancements pending",
+      "evidence": ""
+    },
+    {
+      "id": "profile",
+      "feature": "Profile and preferences",
+      "status": "pending",
+      "notes": "Baseline settings only",
+      "evidence": ""
+    },
+    {
+      "id": "appearance",
+      "feature": "Appearance enhancements",
+      "status": "pending",
+      "notes": "Baseline theme only",
+      "evidence": ""
+    },
+    {
+      "id": "recommendations",
+      "feature": "Relevant smart recommendations",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "watch",
+      "feature": "Apple Watch companion",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "shortcuts",
+      "feature": "App shortcuts",
+      "status": "pending",
+      "notes": "Not implemented",
+      "evidence": ""
+    },
+    {
+      "id": "regression",
+      "feature": "Preserve v0.3.0 business rules and automation identifiers",
+      "status": "partial",
+      "notes": "Existing rules untouched; regression execution pending",
+      "evidence": ""
+    },
+    {
+      "id": "deliverables",
+      "feature": "Figma, eight-field JSON/CSV locators, DFD, QA and test coverage",
+      "status": "pending",
+      "notes": "Initial IDs and smoke bypass only; deliverables incomplete",
+      "evidence": ""
+    }
+  ]
+}

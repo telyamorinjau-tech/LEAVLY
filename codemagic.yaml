@@ -1,6 +1,6 @@
 workflows:
   leavly-ios-simulator:
-    name: LEAVLY iOS v0.4.0
+    name: LEAVLY iOS v0.4.0 - DEVELOPMENT ONLY
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
@@ -18,6 +18,45 @@ workflows:
           cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
           xcodebuild -project LEAVLY.xcodeproj -scheme LEAVLY -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir -p "$CM_BUILD_DIR/artifacts"
-          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0.zip"
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0-DEVELOPMENT.zip"
+    artifacts:
+      - artifacts/*.zip
+
+  leavly-ios-release-candidate:
+    name: LEAVLY iOS v0.4.0 - RELEASE CANDIDATE (scope gated)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Require complete v0.4.0 source scope
+        script: |
+          set -e
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+          p = Path(os.environ["CM_BUILD_DIR"]) / "LEAVLY_Native_Initial/ios/release-readiness.json"
+          data = json.loads(p.read_text())
+          required = ["branding","splash","onboarding","registration","login_recovery","liquid_glass","dashboard","balances","transaction_motion","push","notification_center","haptics","biometrics","pto_goals","analytics","widgets","marketplace_payments","receipts","profile","appearance","recommendations","watch","shortcuts","regression","deliverables"]
+          entries = {x["id"]: x for x in data["requirements"]}
+          missing = [k for k in required if k not in entries or entries[k].get("status") != "implemented" or not entries[k].get("evidence", "").strip()]
+          if data.get("version") != "0.4.0" or missing:
+              raise SystemExit("Release candidate blocked: incomplete scope or evidence: " + ", ".join(missing))
+          print("Declared source scope complete; runtime QA and signing remain separate gates.")
+          PY
+      - name: Generate Xcode project
+        script: |
+          set -e
+          command -v xcodegen >/dev/null || brew install xcodegen
+          cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
+          xcodegen generate
+      - name: Build iOS
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
+          xcodebuild -project LEAVLY.xcodeproj -scheme LEAVLY -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir -p "$CM_BUILD_DIR/artifacts"
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0-RC-simulator.zip"
     artifacts:
       - artifacts/*.zip
