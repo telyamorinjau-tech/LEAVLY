@@ -9,7 +9,10 @@ struct LeavlyOnboardingView: View {
             LinearGradient(colors: [leavlyDeep, .black, leavlyViolet], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea()
             VStack(spacing: 18) {
                 HStack {
-                    Text("LEAVLY").font(.headline.weight(.heavy)).tracking(3)
+                    HStack(spacing: 8) {
+                        Image("LeavlyBrandMark").resizable().scaledToFit().frame(width: 36, height: 36).clipShape(RoundedRectangle(cornerRadius: 9)).accessibilityHidden(true)
+                        Text("leavly.").font(.title3.weight(.heavy))
+                    }
                     Spacer()
                     Button("Skip", action: finish).buttonStyle(.glass).accessibilityIdentifier("onboarding_intro_btn_skip")
                 }

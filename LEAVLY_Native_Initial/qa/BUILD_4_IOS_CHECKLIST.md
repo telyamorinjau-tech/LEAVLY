@@ -37,3 +37,6 @@
 - Final approved brand assets, Figma, node mapping, accessibility checks (VoiceOver, Dynamic Type, Reduce Motion), runtime QA evidence, signing and watch embedding must be completed.
 - The release-candidate scope gate checks the manifest. A development build is not a release candidate; do not mark requirements implemented without acceptance evidence.
 - Previous GitHub run 49632397224: Android passed; iOS cancelled before compilation. Codemagic status unverified.
+
+## Branding decision
+Option 1 — Glassmorphic approved. Original splash retained unchanged. App icon and header mark use square crop of original emblem, 1024x1024 RGB. SwiftUI splash uses original aspect ratio and Reduce Motion. XcodeGen prepares asset catalog from LEAVLY-iOS-Brand-Assets.zip using checksum validation. Binary upload and compilation/runtime verification remain pending. Do not advance the release gate based only on design approval.

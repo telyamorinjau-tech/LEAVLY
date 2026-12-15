@@ -34,18 +34,24 @@ private struct LeavlySplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
     var body: some View {
-        ZStack {
-            LinearGradient(colors: [leavlyDeep, .black, leavlyViolet], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea()
-            VStack(spacing: 14) {
-                Image(systemName: "leaf").font(.system(size: 64, weight: .semibold)).foregroundStyle(leavlyMint).accessibilityHidden(true)
-                Text("LEAVLY").font(.system(.largeTitle, design: .rounded, weight: .bold)).tracking(5).foregroundStyle(.white)
-                Text("Your time. Your possibilities.").foregroundStyle(.white.opacity(0.8))
+        GeometryReader { geometry in
+            ZStack {
+                Color(red: 0.02, green: 0.07, blue: 0.16)
+                Image("LeavlyBrandSplash")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .scaleEffect(appeared || reduceMotion ? 1 : 0.97)
+                    .opacity(appeared || reduceMotion ? 1 : 0)
+                    .accessibilityHidden(true)
             }
-            .scaleEffect(appeared || reduceMotion ? 1 : 0.90)
-            .opacity(appeared || reduceMotion ? 1 : 0)
         }
-        .accessibilityElement(children: .combine)
+        .ignoresSafeArea()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("leavly")
         .accessibilityIdentifier("onboarding_splash_brand")
-        .onAppear { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.55)) { appeared = true } }
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.55)) { appeared = true }
+        }
     }
 }

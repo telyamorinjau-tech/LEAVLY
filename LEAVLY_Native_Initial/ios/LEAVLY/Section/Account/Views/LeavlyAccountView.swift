@@ -5,7 +5,7 @@ struct LeavlyAccountView: View {
     var finish:()->Void
     var body:some View{
         LeavlyScreen{
-            Image(systemName:"leaf.fill").font(.system(size:52)).foregroundStyle(leavlyMint).accessibilityHidden(true)
+            Image("LeavlyBrandMark").resizable().scaledToFit().frame(width:76,height:76).clipShape(RoundedRectangle(cornerRadius:18)).accessibilityHidden(true)
             Text("Welcome to LEAVLY").font(.largeTitle.bold())
             Text("Local demo account. No employee identity, email verification or real payroll connection.").foregroundStyle(.secondary)
             if savedAlias.isEmpty || vm.recovering {

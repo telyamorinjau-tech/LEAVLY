@@ -7,22 +7,22 @@
       "id": "branding",
       "feature": "Final approved logo and app icon",
       "status": "partial",
-      "notes": "Provisional SF Symbol leaf only",
-      "evidence": ""
+      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
+      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
     },
     {
       "id": "splash",
       "feature": "Animated branded splash",
       "status": "partial",
-      "notes": "Source exists; runtime unverified and final brand pending",
-      "evidence": ""
+      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
+      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
     },
     {
       "id": "onboarding",
       "feature": "Cinematic onboarding",
       "status": "partial",
-      "notes": "Three pages exist; runtime and design acceptance pending",
-      "evidence": ""
+      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
+      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
     },
     {
       "id": "registration",
