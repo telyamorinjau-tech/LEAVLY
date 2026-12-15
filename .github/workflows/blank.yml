@@ -23,14 +23,14 @@ jobs:
         with:
           gradle-version: '9.6.0'
 
-      - name: Install SDK 36
+      - name: Install SDK 37.2
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-36'
+          packages: 'platform-tools platforms;android-37.2'
 
       - name: Align Android dependencies
         run: |
-          sed -i 's/compileSdk = 37/compileSdk = 36/g' LEAVLY_Native_Initial/android/app/build.gradle.kts LEAVLY_Native_Initial/android/wear/build.gradle.kts
+          sed -i 's/compileSdk = 37/compileSdk { version = release(37) { minorApiLevel = 2 } }/g' LEAVLY_Native_Initial/android/app/build.gradle.kts LEAVLY_Native_Initial/android/wear/build.gradle.kts
 
       - name: Configure Firebase
         env:
