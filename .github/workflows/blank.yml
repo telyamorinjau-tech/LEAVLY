@@ -1,26 +1,37 @@
 name: LEAVLY Android and Wear OS
+
 on:
   push:
     branches: ['android/v0.4.0']
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   phone-and-watch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.6.0'
-      - name: Install SDK 37
+
+      - name: Install SDK 36
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37'
+          packages: 'platform-tools platforms;android-36'
+
+      - name: Align Android dependencies
+        run: |
+          sed -i 's/compileSdk = 37/compileSdk = 36/g; s/2026.12.00/2026.05.01/g; s/material3:material3:1.5.0/material3:material3:1.4.0/g' LEAVLY_Native_Initial/android/app/build.gradle.kts LEAVLY_Native_Initial/android/wear/build.gradle.kts
+
       - name: Configure Firebase
         env:
           FIREBASE_ANDROID_CONFIG: ${{ secrets.LEAVLY_FIREBASE_ANDROID_CONFIG }}
@@ -32,18 +43,22 @@ jobs:
           else
             echo "No Firebase configuration: local demo only"
           fi
+
       - name: Compile and test phone and watch
         run: gradle -p LEAVLY_Native_Initial/android :app:testDebugUnitTest :app:assembleDebug :wear:assembleDebug --no-daemon
+
       - uses: actions/upload-artifact@v4
         with:
           name: LEAVLY-Android-v0.4.0-Build8
           path: LEAVLY_Native_Initial/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
       - uses: actions/upload-artifact@v4
         with:
           name: LEAVLY-WearOS-v0.4.0-Build8
           path: LEAVLY_Native_Initial/android/wear/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
       - name: Remove local Firebase config
         if: always()
         run: rm -f LEAVLY_Native_Initial/android/app/google-services.json
