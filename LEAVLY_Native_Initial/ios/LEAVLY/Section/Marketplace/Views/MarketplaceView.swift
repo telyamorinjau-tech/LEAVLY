@@ -1,12 +1,12 @@
 import SwiftUI
 struct MarketplaceView:View{let vm:MarketplaceViewModel;@Binding var showSell:Bool
- @State private var hours="";@State private var rate="";@State private var anonymous=false;@State private var pending:Listing?;@State private var query="";@State private var mine=false;@State private var priceSort=false
+ @State private var hours="";@State private var rate="";@State private var anonymous=false;@State private var pending:Listing?;@State private var query="";@State private var mine=false;@State private var sort="Recent"
  var body:some View{let s=vm.state;LeavlyScreen{Text("Marketplace").font(.largeTitle.bold());Text("Find the time you need, from coworkers.").foregroundStyle(.secondary)
  TextField("Search time or people",text:$query).padding(14).background(.thinMaterial,in:RoundedRectangle(cornerRadius:16)).accessibilityIdentifier("marketplace_browse_input_search")
  HStack{Button("All listings"){mine=false}.leavlyButton().accessibilityIdentifier("marketplace_browse_filter_all");Button("My listings"){mine=true}.leavlyButton().accessibilityIdentifier("marketplace_browse_filter_mine");Spacer();Button("Sell time"){showSell=true}.leavlyButton(prominent:true).accessibilityIdentifier("navigation_main_tab_sell")}
- Toggle("Lowest hourly price first",isOn:$priceSort).accessibilityIdentifier("marketplace_sort_price")
+ Picker("Sort",selection:$sort){ForEach(["Recent","Price","Hours"],id:\.self){Text($0)}}.pickerStyle(.segmented).accessibilityIdentifier("marketplace_sort")
  let filtered=s.listings.filter{!mine || $0.owner==s.current}.filter{l in let name=l.anonymous && l.owner != s.current ? "Anonymous":s.employees.first{$0.id==l.owner}?.name ?? "Employee";return query.isEmpty || "\(l.hours) hours \(name) \(demoMoney(l.rate))".localizedCaseInsensitiveContains(query)}
- let results=priceSort ? filtered.sorted{$0.rate<$1.rate}:filtered
+ let results=sort=="Price" ? filtered.sorted{$0.rate<$1.rate}:sort=="Hours" ? filtered.sorted{$0.hours>$1.hours}:Array(filtered.reversed())
  Text("\(results.count) listings").font(.caption).foregroundStyle(.secondary)
  ForEach(results){l in LeavlyPanel{HStack(spacing:12){Image(systemName:"calendar").font(.title).foregroundStyle(leavlyTeal).frame(width:52,height:52).background(.thinMaterial,in:RoundedRectangle(cornerRadius:14));VStack(alignment:.leading,spacing:5){Text("\(l.hours) hours PTO").font(.headline);Text("\(demoMoney(l.rate)) / hour").font(.subheadline);Text(l.anonymous && l.owner != s.current ? "Anonymous":s.employees.first{$0.id==l.owner}?.name ?? "Employee").font(.caption).foregroundStyle(.secondary)};Spacer();Text(demoMoney(Int64(l.hours)*l.rate)).font(.headline)};if l.owner != s.current{Button{pending=l}label:{Text("Buy now").frame(maxWidth:.infinity)}.leavlyButton(prominent:true).accessibilityIdentifier(MarketplaceIDs.buy(l.id))}else{Button("Cancel listing",role:.destructive){vm.cancel(l.id)}.accessibilityIdentifier(MarketplaceIDs.cancel(l.id))}}}
  if results.isEmpty{LeavlyPanel{Text("No listings found");Text("Try another search or list your own time.").foregroundStyle(.secondary)}}
