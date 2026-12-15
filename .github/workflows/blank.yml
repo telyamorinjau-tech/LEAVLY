@@ -1,4 +1,4 @@
-name: LEAVLY Android and Wear OS
+name: LEAVLY Android Phone
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  phone-and-watch:
+  phone:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,19 +44,13 @@ jobs:
             echo "No Firebase configuration: local demo only"
           fi
 
-      - name: Compile and test phone and watch
-        run: gradle -p LEAVLY_Native_Initial/android :app:testDebugUnitTest :app:assembleDebug :wear:assembleDebug --no-daemon
+      - name: Compile and test phone
+        run: gradle -p LEAVLY_Native_Initial/android :app:testDebugUnitTest :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LEAVLY-Android-v0.4.0-Build8
+          name: LEAVLY-Android-v0.4.0-Build9
           path: LEAVLY_Native_Initial/android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LEAVLY-WearOS-v0.4.0-Build8
-          path: LEAVLY_Native_Initial/android/wear/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Remove local Firebase config

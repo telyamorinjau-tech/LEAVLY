@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /demo/ledger-v9 {
+      function uid() { return request.auth.uid; }
+      function signed() { return request.auth != null; }
+      function d() { return request.resource.data; }
+      function o() { return resource.data; }
+      function cmd() { return d().op; }
+      function person(p) {
+        return p.keys().hasOnly(['name','hours','cents','reserved']) &&
+          p.name is string && p.name.size() > 0 && p.name.size() <= 60 &&
+          p.hours is int && p.hours >= 0 && p.hours <= 4000 &&
+          p.cents is int && p.cents >= 0 && p.cents <= 10000000 &&
+          p.reserved is int && p.reserved >= 0 && p.reserved <= p.hours;
+      }
+      function shape() {
+        return d().keys().hasOnly(['employees','listings','receipts','revision','op']) &&
+          d().employees is map && d().employees.size() <= 100 &&
+          d().listings is map && d().listings.size() <= 200 &&
+          d().receipts is map && d().receipts.size() <= 1000 &&
+          d().revision is int &&
+          cmd().keys().hasOnly(['type','actor','target','listing','receipt','amount']) &&
+          cmd().actor == uid() && cmd().target is string &&
+          cmd().listing is string && cmd().receipt is string && cmd().amount is int;
+      }
+      function onlyChanged(a,b,keys) { return b.diff(a).affectedKeys().hasOnly(keys); }
+      function starting(p) { return person(p) && p.hours == 40 && p.reserved == 0 && p.cents >= 25000 && p.cents <= 100000 && p.cents % 2500 == 0; }
+      function unchangedLedger() { return d().listings == o().listings && d().receipts == o().receipts; }
+      function join() {
+        return !(uid() in o().employees) && onlyChanged(o().employees,d().employees,[uid()]) &&
+          starting(d().employees[uid()]) && unchangedLedger();
+      }
+      function delta(id,h,c,r) {
+        let before = o().employees[id];
+        let after = d().employees[id];
+        return person(after) && after.name == before.name && after.hours == before.hours + h &&
+          after.cents == before.cents + c && after.reserved == before.reserved + r;
+      }
+      function receipt(target) {
+        let id = cmd().receipt;
+        let r = d().receipts[id];
+        return id.size() > 0 && !(id in o().receipts) && onlyChanged(o().receipts,d().receipts,[id]) &&
+          r.keys().hasOnly(['actor','target','text','seq']) && r.actor == uid() && r.target == target &&
+          r.text is string && r.text.size() <= 160 && r.seq == d().revision;
+      }
+      function rename() {
+        let before = o().employees[uid()];
+        let after = d().employees[uid()];
+        return onlyChanged(o().employees,d().employees,[uid()]) && person(after) &&
+          after.hours == before.hours && after.cents == before.cents && after.reserved == before.reserved && unchangedLedger();
+      }
+      function listPto() {
+        let id = cmd().listing;
+        let l = d().listings[id];
+        return !(id in o().listings) && onlyChanged(o().listings,d().listings,[id]) &&
+          l.keys().hasOnly(['owner','hours','rate','anonymous']) &&
+          l.owner == uid() && l.hours is int && l.hours > 0 && l.rate is int &&
+          l.rate >= 1 && l.rate <= 100000 && l.anonymous is bool &&
+          onlyChanged(o().employees,d().employees,[uid()]) && delta(uid(),0,0,l.hours) && receipt('');
+      }
+      function cancelPto() {
+        let id = cmd().listing;
+        let l = o().listings[id];
+        return l.owner == uid() && !(id in d().listings) &&
+          onlyChanged(o().listings,d().listings,[id]) && onlyChanged(o().employees,d().employees,[uid()]) &&
+          delta(uid(),0,0,-l.hours) && receipt('');
+      }
+      function buyPto() {
+        let id = cmd().listing;
+        let l = o().listings[id];
+        let seller = l.owner;
+        let cost = l.hours * l.rate;
+        return seller != uid() && cmd().target == seller && !(id in d().listings) &&
+          onlyChanged(o().listings,d().listings,[id]) && onlyChanged(o().employees,d().employees,[uid(),seller]) &&
+          delta(uid(),l.hours,-cost,0) && delta(seller,-l.hours,cost,-l.hours) && receipt(seller);
+      }
+      function transfer(isPto) {
+        let target = cmd().target;
+        let amount = cmd().amount;
+        return target != uid() && amount > 0 && d().listings == o().listings &&
+          onlyChanged(o().employees,d().employees,[uid(),target]) &&
+          (isPto ? (delta(uid(),-amount,0,0) && delta(target,amount,0,0)) :
+                   (delta(uid(),0,-amount,0) && delta(target,0,amount,0))) && receipt(target);
+      }
+      allow read: if signed();
+      allow create: if signed() && shape() && d().revision == 1 && cmd().type == 'join' &&
+        d().employees.keys().hasOnly([uid()]) && starting(d().employees[uid()]) &&
+        d().listings.size() == 0 && d().receipts.size() == 0;
+      allow update: if signed() && shape() && d().revision == o().revision + 1 &&
+        ((cmd().type == 'join' && join()) ||
+         (uid() in o().employees && (
+           (cmd().type == 'rename' && rename()) ||
+           (cmd().type == 'list' && listPto()) ||
+           (cmd().type == 'cancel' && cancelPto()) ||
+           (cmd().type == 'buy' && buyPto()) ||
+           (cmd().type == 'money' && transfer(false)) ||
+           (cmd().type == 'pto' && transfer(true)))));
+      allow delete: if false;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 class ExchangeStore(context:Context){
     private val prefs=context.getSharedPreferences("leavly-demo",Context.MODE_PRIVATE)
+    fun clear(){prefs.edit().remove("state").commit()}
     fun read():ExchangeState {
         val raw=prefs.getString("state",null)?:return ExchangeRules.initial()
         val o=JSONObject(raw)

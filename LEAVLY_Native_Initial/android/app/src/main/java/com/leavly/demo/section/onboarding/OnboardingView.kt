@@ -1,6 +1,9 @@
 package com.leavly.demo.section.onboarding
 
 import androidx.activity.compose.BackHandler
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,9 +37,9 @@ import com.leavly.demo.ui.*
 private enum class Stage { WELCOME, INTRO, ACCOUNT, CONSENT }
 private data class Slide(val kicker: String, val title: String, val detail: String, val metric: String, val unit: String)
 private val slides = listOf(
-    Slide("01  /  TIME", "Make your time work for you.", "Exchange eligible PTO with coworkers and see your available time in one place.", "80", "hours available"),
+    Slide("01  /  TIME", "Make your time work for you.", "Exchange eligible PTO with coworkers and see your available time in one place.", "40", "starting PTO hours"),
     Slide("02  /  EXCHANGE", "More flexibility. More possibilities.", "Browse sample listings, compare prices and review the cost before confirming an exchange.", "8 h", "sample marketplace listing"),
-    Slide("03  /  TOGETHER", "A little time goes a long way.", "Send demo money or donate eligible time to another sample employee.", "5 h", "sample donation")
+    Slide("03  /  TOGETHER", "A little time goes a long way.", "Send demo money or donate eligible time to another registered user.", "5 h", "sample donation")
 )
 
 @Composable private fun BrandMark(size: Int = 128, alpha: Float = 1f, scale: Float = 1f) {
@@ -45,11 +48,14 @@ private val slides = listOf(
     }
 }
 
-@Composable fun OnboardingView(onStart: (String) -> String?) {
+@Composable fun OnboardingView(auth: FirebaseAuth?, onAuthenticated: () -> Unit) {
     var stage by rememberSaveable { mutableStateOf(Stage.WELCOME.name) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var email by rememberSaveable { mutableStateOf("") }
-    var employee by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var info by remember { mutableStateOf("") }
     var consent by rememberSaveable { mutableStateOf(false) }
     var existing by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf("") }
@@ -74,8 +80,8 @@ private val slides = listOf(
                             Text("Make your time\nwork for you.", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, letterSpacing = (-1).sp)
                             Text("Exchange time, support coworkers and make the most of your employee benefits.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                             PrimaryAction("Get started", Modifier.testTag("onboarding_btn_get_started")) { existing = false; index = 0; stage = Stage.INTRO.name }
-                            OutlinedButton(onClick = { existing = true; stage = Stage.ACCOUNT.name }, modifier = Modifier.fillMaxWidth().testTag("onboarding_btn_sign_in")) { Text("Demo sign in") }
-                            SmallLabel("Prototype · local sample data only. No real accounts or payments.")
+                            OutlinedButton(onClick = { existing = true; stage = Stage.ACCOUNT.name }, modifier = Modifier.fillMaxWidth().testTag("onboarding_btn_sign_in")) { Text("Sign in") }
+                            SmallLabel("Real sign-in · simulated balances and exchanges. No real payments.")
                         }
                         Stage.INTRO -> {
                             val slide = slides[index]
@@ -90,29 +96,40 @@ private val slides = listOf(
                             TextButton(onClick = { stage = Stage.ACCOUNT.name }, modifier = Modifier.fillMaxWidth().testTag("onboarding_btn_skip")) { Text("Skip introduction") }
                         }
                         Stage.ACCOUNT -> {
-                            Heading(if (existing) "Welcome back" else "Create your account", "Choose a sample employee to preview enrollment.")
-                            Panel {
-                                Text("Demo identity only", fontWeight = FontWeight.Bold)
-                                Text("Real employee verification and account recovery require company authentication. Do not enter a real company address or password.", style = MaterialTheme.typography.bodySmall)
+                            Heading(if(existing)"Welcome back" else "Create your account",if(existing)"Sign in to your LEAVLY demo account." else "Start with 40 hours of simulated PTO and a randomized demo wallet.")
+                            if(!existing)OutlinedTextField(name,{name=it},label={Text("Display name")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("auth_input_name"))
+                            OutlinedTextField(email,{email=it;error=""},label={Text("Email address")},singleLine=true,enabled=!busy,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Email),modifier=Modifier.fillMaxWidth().testTag("auth_input_email"))
+                            OutlinedTextField(password,{password=it;error=""},label={Text("Password")},singleLine=true,enabled=!busy,visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),modifier=Modifier.fillMaxWidth().testTag("auth_input_password"))
+                            if(!existing)Row(verticalAlignment=Alignment.CenterVertically){Checkbox(consent,{consent=it},enabled=!busy,modifier=Modifier.testTag("auth_checkbox_demo_consent"));Text("I understand all balances and exchanges are simulated.",Modifier.weight(1f))}
+                            if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error,modifier=Modifier.testTag("auth_status_message"))
+                            if(info.isNotBlank())Text(info)
+                            if(auth==null)Text("Firebase configuration is required.")
+                            if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+                            PrimaryAction(if(existing)"Sign in" else "Create account",Modifier.testTag("auth_btn_continue"),!busy&&auth!=null&&email.contains("@")&&password.length>=6&&(existing||(consent&&name.trim().length in 1..60))){
+                                val service=auth?:return@PrimaryAction
+                                busy=true;error="";info=""
+                                val task=if(existing)service.signInWithEmailAndPassword(email.trim(),password)else service.createUserWithEmailAndPassword(email.trim(),password)
+                                task.addOnCompleteListener{result->
+                                    if(!result.isSuccessful){busy=false;error=result.exception?.localizedMessage?:"Authentication failed"}
+                                    else if(existing){password="";busy=false;onAuthenticated()}
+                                    else {
+                                        val user=service.currentUser
+                                        if(user==null){busy=false;error="Account unavailable"}
+                                        else user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).addOnCompleteListener{profile->
+                                            password="";busy=false
+                                            if(profile.isSuccessful)onAuthenticated()
+                                            else{service.signOut();existing=true;error="Account created. Sign in again to finish your profile."}
+                                        }
+                                    }
+                                }
                             }
-                            OutlinedTextField(email, { email = it; error = "" }, label = { Text("Sample employee email") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), isError = error.isNotBlank(), supportingText = { if (error.isNotBlank()) Text(error) else Text("Select a sample account below") }, modifier = Modifier.fillMaxWidth().testTag("auth_input_email"))
-                            DemoEnrollment.sampleEmails.forEach { value ->
-                                OutlinedButton(onClick = { email = value; error = "" }, modifier = Modifier.fillMaxWidth().testTag("auth_demo_employee_${DemoEnrollment.resolve(value)}")) { Text(value) }
-                            }
-                            PrimaryAction("Continue with sample account", Modifier.testTag("auth_btn_continue"), email.isNotBlank()) {
-                                val id = DemoEnrollment.resolve(email)
-                                if (id == null) error = "Choose one of the listed sample accounts." else { employee = id; consent = false; stage = Stage.CONSENT.name }
-                            }
+                            if(existing)TextButton(enabled=!busy&&auth!=null&&email.contains("@"),onClick={
+                                busy=true;error="";info=""
+                                auth?.sendPasswordResetEmail(email.trim())?.addOnCompleteListener{task->busy=false;info=if(task.isSuccessful)"If this email has an account, check your inbox for reset instructions." else "Unable to request reset. Check your connection."}
+                            },modifier=Modifier.testTag("auth_btn_reset_password")){Text("Forgot password?")}
+                            TextButton(enabled=!busy,onClick={existing=!existing;error="";info="";password=""}){Text(if(existing)"Create a new account" else "Already have an account? Sign in")}
                         }
-                        Stage.CONSENT -> {
-                            Heading("You're almost there", "Confirm your sample account before entering LEAVLY.")
-                            Panel { Text(DemoEnrollment.emailFor(employee) ?: "", fontWeight = FontWeight.Bold); SmallLabel("Local demo session · not an authenticated identity") }
-                            Panel { Text("Demo use", style = MaterialTheme.typography.titleMedium); Text("Balances and transactions are simulated. No real PTO, money or payroll changes occur. No personal credentials are collected.")
-                                Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(consent, { consent = it }, modifier = Modifier.testTag("auth_checkbox_demo_consent")); Text("I understand this is a demo.", Modifier.weight(1f)) }
-                            }
-                            if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("auth_status_message"))
-                            PrimaryAction("Enter LEAVLY", Modifier.testTag("auth_btn_enter"), consent) { val problem = onStart(employee); if (problem != null) error = problem else haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
-                        }
+                        Stage.CONSENT -> Unit
                     }
                 }
             }
