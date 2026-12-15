@@ -64,3 +64,20 @@ dashboard,,button,dashboard_home_btn_activity,accessibility id,dashboard_home_bt
 dashboard,,button,dashboard_home_btn_profile,id,dashboard_home_btn_profile,tap,settings,android
 settings,,toggle,settings_appearance_toggle_dark,id,settings_appearance_toggle_dark,tap;verify,,android
 settings,,toggle,settings_appearance_toggle_dark,accessibility id,settings_appearance_toggle_dark,tap;verify,,ios
+launch,,control or label,launch_splash,id,launch_splash,verify,,android
+onboarding,,control or label,onboarding_btn_get_started,id,onboarding_btn_get_started,tap;verify,onboarding_intro,android
+onboarding,,control or label,onboarding_btn_sign_in,id,onboarding_btn_sign_in,tap;verify,auth_account,android
+onboarding_intro,,control or label,onboarding_intro_progress,id,onboarding_intro_progress,verify,,android
+onboarding_intro,,control or label,onboarding_btn_next,id,onboarding_btn_next,tap;verify,onboarding_intro;auth_account,android
+onboarding_intro,,control or label,onboarding_btn_skip,id,onboarding_btn_skip,tap;verify,auth_account,android
+onboarding,,control or label,onboarding_btn_back,id,onboarding_btn_back,tap;verify,onboarding;onboarding_intro;auth_account,android
+auth_account,,control or label,auth_input_email,id,auth_input_email,input;verify,,android
+auth_account,,control or label,auth_demo_employee_{recordId},id,auth_demo_employee_{recordId},tap;verify,,android
+auth_account,,control or label,auth_btn_continue,id,auth_btn_continue,tap;verify,auth_consent,android
+auth_consent,,control or label,auth_checkbox_demo_consent,id,auth_checkbox_demo_consent,tap;verify,,android
+auth_consent,,control or label,auth_btn_enter,id,auth_btn_enter,tap;verify,dashboard,android
+auth_consent,,control or label,auth_status_message,id,auth_status_message,verify,,android
+settings,,control or label,settings_account_btn_sign_out,id,settings_account_btn_sign_out,tap;verify,onboarding,android
+settings,,control or label,settings_appearance_system,id,settings_appearance_system,click|verify,,android
+settings,,control or label,settings_appearance_light,id,settings_appearance_light,click|verify,,android
+settings,,control or label,settings_appearance_dark,id,settings_appearance_dark,click|verify,,android

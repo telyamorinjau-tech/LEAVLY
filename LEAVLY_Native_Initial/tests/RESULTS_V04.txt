@@ -1,0 +1,5 @@
+Kotlin: 19 assertions passed
+v0.4 onboarding fixture: 12 assertions passed
+Appearance: 10 assertions passed
+9 XML files parse; 82 locator rows (79 retained + 3 new); core Kotlin files byte-identical; Appium Python syntax valid.
+NOT RUN: Android Gradle compilation, emulator/device, Appium runtime, native animation and haptic verification, production authentication.

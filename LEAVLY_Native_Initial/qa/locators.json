@@ -881,5 +881,240 @@
     ],
     "targetScreenId": null,
     "platform": "ios"
+  },
+  {
+    "screenId": "launch",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "launch_splash",
+    "locatorStrategy": "id",
+    "locatorValue": "launch_splash",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_btn_get_started",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_btn_get_started",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "onboarding_intro",
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_btn_sign_in",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_btn_sign_in",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "auth_account",
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding_intro",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_intro_progress",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_intro_progress",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding_intro",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_btn_next",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_btn_next",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "onboarding_intro;auth_account",
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding_intro",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_btn_skip",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_btn_skip",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "auth_account",
+    "platform": "android"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_btn_back",
+    "locatorStrategy": "id",
+    "locatorValue": "onboarding_btn_back",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "onboarding;onboarding_intro;auth_account",
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_input_email",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_input_email",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_demo_employee_{recordId}",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_demo_employee_{recordId}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_btn_continue",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_btn_continue",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "auth_consent",
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_consent",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_checkbox_demo_consent",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_checkbox_demo_consent",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_consent",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_btn_enter",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_btn_enter",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "dashboard",
+    "platform": "android"
+  },
+  {
+    "screenId": "auth_consent",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_status_message",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_status_message",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_account_btn_sign_out",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_account_btn_sign_out",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "onboarding",
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_appearance_system",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_appearance_system",
+    "supportedActions": [
+      "click",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_appearance_light",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_appearance_light",
+    "supportedActions": [
+      "click",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_appearance_dark",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_appearance_dark",
+    "supportedActions": [
+      "click",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
   }
 ]

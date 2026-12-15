@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Leavly" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#071822</item>
+        <item name="android:windowSplashScreenBackground">#071822</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/leavly_logo</item>
+        <item name="android:statusBarColor">#071822</item>
+        <item name="android:navigationBarColor">#071822</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
