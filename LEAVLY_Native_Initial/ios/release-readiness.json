@@ -1,56 +1,56 @@
 {
   "version": "0.4.0",
   "platform": "iOS",
-  "scope": "Consolidated approved upgrade; Android equivalents tracked on separate branch. Rows group related requirements and acceptance deliverables, not a claim of 25 product features.",
+  "scope": "Android Build 8 functional parity plus approved native Apple enhancements; source-only development candidate.",
   "requirements": [
     {
       "id": "branding",
       "feature": "Final approved logo and app icon",
       "status": "partial",
-      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
-      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
+      "notes": "Approved art package still absent in GitHub. Development-only Android vector fallback added; release requires exact artwork ZIP.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "splash",
       "feature": "Animated branded splash",
       "status": "partial",
-      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
-      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
+      "notes": "Branded splash artwork and animated glass reflections; reduce-motion and visual QA pending.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "onboarding",
       "feature": "Cinematic onboarding",
       "status": "partial",
-      "notes": "Option 1 Glassmorphic approved; exact splash and derived icon/mark prepared; SwiftUI integration committed; binary asset pack upload and Xcode runtime verification pending.",
-      "evidence": "Option 1 approval; prepare-brand-assets.sh checksum gate and SwiftUI references."
+      "notes": "Android-style welcome, sign-in, three intro stages and sample-account consent added.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "registration",
       "feature": "Registration and verification",
       "status": "partial",
-      "notes": "Local demo alias registration with displayed on-device code. Real Entra and verification not configured.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Matches Android sample enrollment, not real employee identity.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "login_recovery",
       "feature": "Secure login and recovery",
       "status": "partial",
-      "notes": "Local device-owner unlock/recovery and guest demo; real secure employee account/Entra login not configured.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Persistent demo session, sign-out, configurable biometric lock; real identity and recovery shared deferred.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "liquid_glass",
       "feature": "Native iOS Liquid Glass UI",
       "status": "partial",
-      "notes": "Native glass panels and buttons; full visual QA pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "iOS 26 availability branches and iOS 17 fallback controls; compile and visual QA pending.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "dashboard",
       "feature": "Enhanced dashboard",
       "status": "partial",
-      "notes": "Notifications, profile display name, PTO goal, and rule-based guidance.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Android-style recommendations, notifications and goal UI; layout parity audit pending.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "balances",
@@ -63,22 +63,22 @@
       "id": "transaction_motion",
       "feature": "Transaction-specific animations",
       "status": "partial",
-      "notes": "Animated activity insertion and success/error haptics; full motion acceptance pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Success/error haptics and activity animations; Live Activity optional demo status.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "push",
       "feature": "APNs push notifications",
       "status": "partial",
-      "notes": "Local alerts and permission flow; APNs/Firebase provider not configured.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Firebase SDK pinned, opt-in token registration and recipient-gated demo payload source; optional config injection; real APNs blocked by Apple membership.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "notification_center",
       "feature": "Interactive notification center",
       "status": "partial",
-      "notes": "Unread filter, read tracking, mark all, local alert controls.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Per-employee events, category filters, read, dismiss and route; source only.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "haptics",
@@ -91,36 +91,36 @@
       "id": "biometrics",
       "feature": "Face ID / biometric authentication",
       "status": "partial",
-      "notes": "Face ID/Touch ID via LocalAuthentication; physical device validation pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Opt-in strong biometric lock and background relock; device QA pending.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "pto_goals",
       "feature": "PTO savings goals",
       "status": "partial",
-      "notes": "Persistent per-sample-employee goals and progress.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Clearable 1–10000 hours and total-PTO progress matching Android.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "analytics",
       "feature": "Transaction analytics",
       "status": "partial",
-      "notes": "Shared demo ledger counts with Swift Charts and category filters.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Historical employee balance samples and selectable PTO/wallet charts; global transaction mix.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "widgets",
       "feature": "iOS widgets",
       "status": "partial",
-      "notes": "WidgetKit target and app-group snapshot; signing and Xcode validation pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Home/Lock Screen, StandBy eligible, opt-in privacy and deep links; signed App Groups unverified. Control Center iOS18 source.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "marketplace_payments",
       "feature": "Enhanced marketplace and payments",
       "status": "partial",
-      "notes": "Hourly-price sorting, purchase affordability, transfer validation.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Recent/price/hours sort, exchange review and validation.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "receipts",
@@ -147,22 +147,22 @@
       "id": "recommendations",
       "feature": "Relevant smart recommendations",
       "status": "partial",
-      "notes": "Rule-based PTO and affordability guidance.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Top 3 affordable non-owned listings ranked by remaining goal and rate.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "watch",
       "feature": "Apple Watch companion",
       "status": "partial",
-      "notes": "WatchConnectivity snapshot publisher and separate watchOS target; embedding, pairing and signing pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "watchOS 10 source, privacy opt-in, refresh and expiry, complication target; built separately until companion embedding validated.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "shortcuts",
       "feature": "App shortcuts",
       "status": "partial",
-      "notes": "App Intents to open wallet and activity; runtime validation pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Market, notifications, wallet, activity App Intents; iOS18 Control Center and Action Button placement supported by system, not verified.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     },
     {
       "id": "regression",
@@ -175,8 +175,9 @@
       "id": "deliverables",
       "feature": "Figma, eight-field JSON/CSV locators, DFD, QA and test coverage",
       "status": "partial",
-      "notes": "Locator registry expanded; DFD and tests added; Figma and runtime evidence pending.",
-      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
+      "notes": "Figma/locators/DFD/test sync pending until UI stabilizes.",
+      "evidence": "Build 5 source changes; compilation and runtime evidence pending."
     }
-  ]
+  ],
+  "build": 5
 }

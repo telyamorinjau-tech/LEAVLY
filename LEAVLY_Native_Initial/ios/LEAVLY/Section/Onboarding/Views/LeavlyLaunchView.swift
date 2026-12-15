@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct LeavlyLaunchView<Content: View>: View {
-    @AppStorage("leavly.onboardingComplete") private var onboardingComplete = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showSplash = true
     @ViewBuilder var content: () -> Content
@@ -40,6 +39,8 @@ private struct LeavlySplashView: View {
         GeometryReader { geometry in
             ZStack {
                 Color(red: 0.02, green: 0.07, blue: 0.16)
+                Circle().fill(.radialGradient(colors:[leavlyMint.opacity(0.24),.clear],center:.center,startRadius:0,endRadius:240)).offset(x:appeared ? 120:-120,y:-180).blur(radius:40)
+                Circle().fill(.radialGradient(colors:[leavlyViolet.opacity(0.55),.clear],center:.center,startRadius:0,endRadius:270)).offset(x:appeared ? -120:120,y:180).blur(radius:35)
                 Image("LeavlyBrandSplash")
                     .resizable()
                     .scaledToFit()
@@ -47,6 +48,7 @@ private struct LeavlySplashView: View {
                     .scaleEffect(appeared || reduceMotion ? 1 : 0.97)
                     .opacity(appeared || reduceMotion ? 1 : 0)
                     .accessibilityHidden(true)
+                Capsule().fill(.linearGradient(colors:[.clear,.white.opacity(0.22),.clear],startPoint:.topLeading,endPoint:.bottomTrailing)).frame(width:80,height:geometry.size.height*1.2).rotationEffect(.degrees(25)).offset(x:appeared ? geometry.size.width:-geometry.size.width).allowsHitTesting(false)
             }
         }
         .ignoresSafeArea()

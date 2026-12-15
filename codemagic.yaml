@@ -1,8 +1,8 @@
 workflows:
   leavly-ios-simulator:
-    name: LEAVLY iOS v0.4.0 - DEVELOPMENT ONLY
+    name: LEAVLY iOS v0.4.0 Build 5 - DEVELOPMENT ONLY
     instance_type: mac_mini_m2
-    max_build_duration: 30
+    max_build_duration: 90
     environment:
       xcode: latest
     scripts:
@@ -11,6 +11,7 @@ workflows:
           set -e
           command -v xcodegen >/dev/null || brew install xcodegen
           cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
+          export LEAVLY_ALLOW_DEV_BRAND=1
           xcodegen generate
       - name: Build iOS
         script: |
@@ -18,7 +19,13 @@ workflows:
           cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
           xcodebuild -project LEAVLY.xcodeproj -scheme LEAVLY -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir -p "$CM_BUILD_DIR/artifacts"
-          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0-DEVELOPMENT.zip"
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0-Build5-DEVELOPMENT.zip"
+      - name: Build watchOS companion
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
+          xcodebuild -project LEAVLY.xcodeproj -scheme LEAVLYWatch -configuration Debug -sdk watchsimulator -destination 'generic/platform=watchOS Simulator' -derivedDataPath watch-build CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --keepParent watch-build/Build/Products/Debug-watchsimulator/LEAVLYWatch.app "$CM_BUILD_DIR/artifacts/LEAVLY-Watch-v0.4.0-DEVELOPMENT.zip"
     artifacts:
       - artifacts/*.zip
 

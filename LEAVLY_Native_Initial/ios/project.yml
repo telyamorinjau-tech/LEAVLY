@@ -66,12 +66,43 @@ targets:
     platform: watchOS
     deploymentTarget: "10.0"
     sources: [LEAVLYWatch]
+    dependencies:
+      - target: LEAVLYWatchWidget
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leavly.demo.watch
+        CODE_SIGN_ENTITLEMENTS: LEAVLYWidget.entitlements
         MARKETING_VERSION: "0.4.0"
         CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.leavly.demo
         TARGETED_DEVICE_FAMILY: "4"
+
+  LEAVLYWatchWidget:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [LEAVLYWatchWidget]
+    info:
+      path: Generated/LEAVLYWatchWidget-Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leavly.demo.watch.widget
+        MARKETING_VERSION: "0.4.0"
+        CURRENT_PROJECT_VERSION: "5"
+        CODE_SIGN_ENTITLEMENTS: LEAVLYWidget.entitlements
+        SKIP_INSTALL: YES
+schemes:
+  LEAVLY:
+    build:
+      targets:
+        LEAVLY: all
+  LEAVLYWatch:
+    build:
+      targets:
+        LEAVLYWatch: all

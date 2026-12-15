@@ -17,7 +17,7 @@ struct LeavlyAccountView:View{
                 Button("Get started"){stage=1}.leavlyButton(prominent:true).accessibilityIdentifier("onboarding_btn_get_started")
                 Button("Demo sign in"){stage=2}.leavlyButton().accessibilityIdentifier("onboarding_btn_sign_in")
             }else if stage==1{
-                LeavlyOnboardingView{stage=2}.frame(minHeight:520)
+                LeavlyOnboardingView{stage=2}.frame(height:560)
             }else if stage==2{
                 Text("Choose a sample employee").font(.largeTitle.bold())
                 Text("Demo identity only. Do not enter real company credentials.")

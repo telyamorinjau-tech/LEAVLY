@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import WidgetKit
 import WatchConnectivity
 @MainActor final class LeavlyWatchModel:NSObject,ObservableObject,WCSessionDelegate{
     @Published var hours:Int?
@@ -16,7 +17,13 @@ import WatchConnectivity
     nonisolated func session(_ session:WCSession,didReceiveApplicationContext applicationContext:[String:Any]){consume(applicationContext)}
     nonisolated private func consume(_ s:[String:Any]){
         let hours=s["hours"] as? Int,goal=s["goal"] as? Int,wallet=s["wallet"] as? String,date=(s["updated"] as? Double).map{Date(timeIntervalSince1970:$0)}
-        Task{@MainActor in self.hours=hours;self.goal=goal;self.wallet=wallet;self.updated=date;self.connection=hours==nil ? "Sharing disabled":"Last balance received"}
+        Task{@MainActor in
+            self.hours=hours;self.goal=goal;self.wallet=wallet;self.updated=date;self.connection=hours==nil ? "Sharing disabled":"Last balance received"
+            let d=UserDefaults(suiteName:"group.com.leavly.demo")
+            if let hours,let date{d?.set(["hours":hours,"updated":date.timeIntervalSince1970],forKey:"watchSnapshot")}
+            else{d?.removeObject(forKey:"watchSnapshot")}
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 }
 @main struct LeavlyWatchApp:App{

@@ -21,5 +21,11 @@ import WidgetKit
     nonisolated func session(_ session:WCSession,activationDidCompleteWith activationState:WCSessionActivationState,error:(any Error)?){Task{@MainActor in self.send()}}
     nonisolated func sessionDidBecomeInactive(_ session:WCSession){}
     nonisolated func sessionDidDeactivate(_ session:WCSession){session.activate()}
-    nonisolated func session(_ session:WCSession,didReceiveMessage message:[String:Any]){Task{@MainActor in self.send()}}
+    nonisolated func session(_ session:WCSession,didReceiveMessage message:[String:Any]){Task{@MainActor in
+        // Refresh from the current snapshot only while sharing is still permitted.
+        if self.latest["hours"] != nil {
+            self.latest["updated"]=Date().timeIntervalSince1970
+        }
+        self.send()
+    }}
 }
