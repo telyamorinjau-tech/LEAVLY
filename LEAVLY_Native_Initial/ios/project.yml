@@ -17,5 +17,6 @@ targets:
         CURRENT_PROJECT_VERSION: "4"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: LEAVLY
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your local LEAVLY demo profile.
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1,2"
