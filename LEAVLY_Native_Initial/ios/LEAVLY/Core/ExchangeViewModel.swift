@@ -25,6 +25,7 @@ import UserNotifications
         let previous=state.receipts.last?.id
         do{
             state=try service.change(operation);message="Saved"
+            LeavlyCompanionSync.shared.publish(state:state,goal:profile.goalHours)
             if let receipt=state.receipts.last,receipt.id != previous{
                 successCount += 1
                 if profile.alerts {
