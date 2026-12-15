@@ -27,30 +27,30 @@
     {
       "id": "registration",
       "feature": "Registration and verification",
-      "status": "pending",
-      "notes": "No flow; Microsoft Entra required for real employee authentication",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Local demo alias registration with displayed on-device code. Real Entra and verification not configured.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "login_recovery",
       "feature": "Secure login and recovery",
-      "status": "pending",
-      "notes": "No flow; demo session and real identity must be clearly differentiated",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Local device-owner unlock/recovery and guest demo; real secure employee account/Entra login not configured.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "liquid_glass",
       "feature": "Native iOS Liquid Glass UI",
       "status": "partial",
-      "notes": "Initial buttons and existing baseline; full screen audit pending",
-      "evidence": ""
+      "notes": "Native glass panels and buttons; full visual QA pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "dashboard",
       "feature": "Enhanced dashboard",
       "status": "partial",
-      "notes": "Baseline dashboard and initial motion only",
-      "evidence": ""
+      "notes": "Notifications, profile display name, PTO goal, and rule-based guidance.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "balances",
@@ -62,107 +62,107 @@
     {
       "id": "transaction_motion",
       "feature": "Transaction-specific animations",
-      "status": "pending",
-      "notes": "No dedicated transaction motion",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Animated activity insertion and success/error haptics; full motion acceptance pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "push",
       "feature": "APNs push notifications",
-      "status": "pending",
-      "notes": "Requires signing, entitlements and provider/backend integration",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Local alerts and permission flow; APNs/Firebase provider not configured.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "notification_center",
       "feature": "Interactive notification center",
-      "status": "pending",
-      "notes": "No center implementation",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Unread filter, read tracking, mark all, local alert controls.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "haptics",
       "feature": "Haptic feedback and microinteractions",
       "status": "partial",
-      "notes": "Dashboard actions only",
-      "evidence": ""
+      "notes": "Success/error feedback and dashboard selection feedback; device verification pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "biometrics",
       "feature": "Face ID / biometric authentication",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Face ID/Touch ID via LocalAuthentication; physical device validation pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "pto_goals",
       "feature": "PTO savings goals",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Persistent per-sample-employee goals and progress.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "analytics",
       "feature": "Transaction analytics",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Shared demo ledger counts with Swift Charts and category filters.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "widgets",
       "feature": "iOS widgets",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "WidgetKit target and app-group snapshot; signing and Xcode validation pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "marketplace_payments",
       "feature": "Enhanced marketplace and payments",
-      "status": "pending",
-      "notes": "Baseline functionality only; enhancements pending",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Hourly-price sorting, purchase affordability, transfer validation.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "receipts",
       "feature": "Transaction details and shareable receipts",
-      "status": "pending",
-      "notes": "Baseline activity only; enhancements pending",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Reference, category and shareable demo receipt.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "profile",
       "feature": "Profile and preferences",
-      "status": "pending",
-      "notes": "Baseline settings only",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Persistent per-employee nickname; local demo profile lock.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "appearance",
       "feature": "Appearance enhancements",
-      "status": "pending",
-      "notes": "Baseline theme only",
-      "evidence": ""
+      "status": "partial",
+      "notes": "System, light and dark choices; visual QA pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "recommendations",
       "feature": "Relevant smart recommendations",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Rule-based PTO and affordability guidance.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "watch",
       "feature": "Apple Watch companion",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "WatchConnectivity snapshot publisher and separate watchOS target; embedding, pairing and signing pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "shortcuts",
       "feature": "App shortcuts",
-      "status": "pending",
-      "notes": "Not implemented",
-      "evidence": ""
+      "status": "partial",
+      "notes": "App Intents to open wallet and activity; runtime validation pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     },
     {
       "id": "regression",
@@ -174,9 +174,9 @@
     {
       "id": "deliverables",
       "feature": "Figma, eight-field JSON/CSV locators, DFD, QA and test coverage",
-      "status": "pending",
-      "notes": "Initial IDs and smoke bypass only; deliverables incomplete",
-      "evidence": ""
+      "status": "partial",
+      "notes": "Locator registry expanded; DFD and tests added; Figma and runtime evidence pending.",
+      "evidence": "Source commits b4794e7, aa51976, 3e7c212, 739e7de; runtime not verified."
     }
   ]
 }

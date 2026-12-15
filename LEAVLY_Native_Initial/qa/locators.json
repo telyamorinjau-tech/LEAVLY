@@ -881,5 +881,432 @@
     ],
     "targetScreenId": null,
     "platform": "ios"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_splash_brand",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "onboarding_splash_brand",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_intro_btn_skip",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "onboarding_intro_btn_skip",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "onboarding_intro_btn_continue",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "onboarding_intro_btn_continue",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "onboarding",
+    "nodeId": null,
+    "elementType": "dynamic element",
+    "automationId": "onboarding_intro_title_{index}",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "onboarding_intro_title_{index}",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_input_alias",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_input_alias",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_code",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_code",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_input_code",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_input_code",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_verify",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_verify",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_register",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_register",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_login",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_login",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_biometrics",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_biometrics",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_recover",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_recover",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_btn_guest",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_btn_guest",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "account",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "account_demo_error",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "account_demo_error",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_btn_notifications",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_btn_notifications",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_goal_progress",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_goal_progress",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_goal_target",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_goal_target",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_goal_btn_save",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_goal_btn_save",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_recommendation_text",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "dashboard_recommendation_text",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_filter_unread",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "notifications_filter_unread",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_btn_read_all",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "notifications_btn_read_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_btn_local_alerts",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "notifications_btn_local_alerts",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "dynamic element",
+    "automationId": "notifications_receipt_{recordId}",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "notifications_receipt_{recordId}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "activity",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "activity_analytics_chart",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "activity_analytics_chart",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "activity",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "activity_filter_category",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "activity_filter_category",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "activity",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "activity_receipt_btn_share",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "activity_receipt_btn_share",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_profile_input_name",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "settings_profile_input_name",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_profile_btn_save",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "settings_profile_btn_save",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_appearance_toggle_system",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "settings_appearance_toggle_system",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_profile_btn_lock",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "settings_profile_btn_lock",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "marketplace_sort_price",
+    "locatorStrategy": "accessibility id",
+    "locatorValue": "marketplace_sort_price",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "ios"
   }
 ]

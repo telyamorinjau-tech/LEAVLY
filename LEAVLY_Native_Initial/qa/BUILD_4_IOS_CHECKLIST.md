@@ -1,40 +1,39 @@
 # LEAVLY iOS v0.4.0 — consolidated release readiness
 
-**NOT a release candidate.** The first increment only covers initial splash, onboarding, balance transitions and haptics. The original consolidated approval includes P0/P1/P2 features in v0.4.0; earlier deferral language was incorrect. Android counterparts are tracked on the Android branch. The following rows group related iOS requirements and engineering deliverables rather than redefine the original 24-item cross-platform scope.
+**NOT a release candidate.** All agreed iOS upgrades remain in the single 0.4.0 scope. Android counterparts are tracked separately.
 
-| Requirement | Source status | Gap |
+| Requirement | Status | Evidence / remaining gap |
 |---|---|---|
 | Final approved logo and app icon | partial | Provisional SF Symbol leaf only |
 | Animated branded splash | partial | Source exists; runtime unverified and final brand pending |
 | Cinematic onboarding | partial | Three pages exist; runtime and design acceptance pending |
-| Registration and verification | pending | No flow; Microsoft Entra required for real employee authentication |
-| Secure login and recovery | pending | No flow; demo session and real identity must be clearly differentiated |
-| Native iOS Liquid Glass UI | partial | Initial buttons and existing baseline; full screen audit pending |
-| Enhanced dashboard | partial | Baseline dashboard and initial motion only |
+| Registration and verification | partial | Local demo alias registration with displayed on-device code. Real Entra and verification not configured. |
+| Secure login and recovery | partial | Local device-owner unlock/recovery and guest demo; real secure employee account/Entra login not configured. |
+| Native iOS Liquid Glass UI | partial | Native glass panels and buttons; full visual QA pending. |
+| Enhanced dashboard | partial | Notifications, profile display name, PTO goal, and rule-based guidance. |
 | Live animated PTO and wallet balances | partial | Dashboard numeric transitions present; full flows unverified |
-| Transaction-specific animations | pending | No dedicated transaction motion |
-| APNs push notifications | pending | Requires signing, entitlements and provider/backend integration |
-| Interactive notification center | pending | No center implementation |
-| Haptic feedback and microinteractions | partial | Dashboard actions only |
-| Face ID / biometric authentication | pending | Not implemented |
-| PTO savings goals | pending | Not implemented |
-| Transaction analytics | pending | Not implemented |
-| iOS widgets | pending | Not implemented |
-| Enhanced marketplace and payments | pending | Baseline functionality only; enhancements pending |
-| Transaction details and shareable receipts | pending | Baseline activity only; enhancements pending |
-| Profile and preferences | pending | Baseline settings only |
-| Appearance enhancements | pending | Baseline theme only |
-| Relevant smart recommendations | pending | Not implemented |
-| Apple Watch companion | pending | Not implemented |
-| App shortcuts | pending | Not implemented |
+| Transaction-specific animations | partial | Animated activity insertion and success/error haptics; full motion acceptance pending. |
+| APNs push notifications | partial | Local alerts and permission flow; APNs/Firebase provider not configured. |
+| Interactive notification center | partial | Unread filter, read tracking, mark all, local alert controls. |
+| Haptic feedback and microinteractions | partial | Success/error feedback and dashboard selection feedback; device verification pending. |
+| Face ID / biometric authentication | partial | Face ID/Touch ID via LocalAuthentication; physical device validation pending. |
+| PTO savings goals | partial | Persistent per-sample-employee goals and progress. |
+| Transaction analytics | partial | Shared demo ledger counts with Swift Charts and category filters. |
+| iOS widgets | partial | WidgetKit target and app-group snapshot; signing and Xcode validation pending. |
+| Enhanced marketplace and payments | partial | Hourly-price sorting, purchase affordability, transfer validation. |
+| Transaction details and shareable receipts | partial | Reference, category and shareable demo receipt. |
+| Profile and preferences | partial | Persistent per-employee nickname; local demo profile lock. |
+| Appearance enhancements | partial | System, light and dark choices; visual QA pending. |
+| Relevant smart recommendations | partial | Rule-based PTO and affordability guidance. |
+| Apple Watch companion | partial | WatchConnectivity snapshot publisher and separate watchOS target; embedding, pairing and signing pending. |
+| App shortcuts | partial | App Intents to open wallet and activity; runtime validation pending. |
 | Preserve v0.3.0 business rules and automation identifiers | partial | Existing rules untouched; regression execution pending |
-| Figma, eight-field JSON/CSV locators, DFD, QA and test coverage | pending | Initial IDs and smoke bypass only; deliverables incomplete |
+| Figma, eight-field JSON/CSV locators, DFD, QA and test coverage | partial | Locator registry expanded; DFD and tests added; Figma and runtime evidence pending. |
 
-## Release process
-- The development simulator workflow may be run explicitly for engineering validation; its artifact is labelled development and is not a release candidate.
-- The release-candidate simulator workflow must pass the source-scope gate before Xcode compilation. Every required row in release-readiness.json must be marked implemented and have a concrete evidence reference. The gate checks declarations, not the correctness of implementation.
-- After compilation, verify the complete functional scope, VoiceOver, Dynamic Type, Reduce Motion, device/simulator coverage, legacy transaction rules, Appium smoke and expanded cases. Complete real authentication and APNs integration tests on supported signed devices. Unsigned simulator output is not a signed IPA or TestFlight release.
-- No partial feature scope, placeholder service, or successful compile alone qualifies as a complete release. Do not merge or publish until acceptance evidence is recorded.
-
-## Latest observed CI
-GitHub Actions run 49632397224: Android passed, iOS job cancelled before build steps; overall failure. Codemagic execution not independently verified.
+## Release acceptance
+- Existing ExchangeRules.swift must remain unchanged. Verify original fixed-price, listing cancellation, purchase, direct PTO gift, wallet transfer, history, user switch and reset flows.
+- First/return launch, onboarding skip and swipe, guest demo, local verification, device unlock/recovery, goals across employees/relaunch, alerts/read states, receipt details/share, analytics, pricing and transfers, profile, appearance, shortcuts, widget and paired watch must be tested.
+- Actual Entra configuration (tenant/client, approved redirect and account flow) and APNs/Firebase provider configuration plus device signing are outstanding. Demo local flows are not production identity or remote push.
+- Final approved brand assets, Figma, node mapping, accessibility checks (VoiceOver, Dynamic Type, Reduce Motion), runtime QA evidence, signing and watch embedding must be completed.
+- The release-candidate scope gate checks the manifest. A development build is not a release candidate; do not mark requirements implemented without acceptance evidence.
+- Previous GitHub run 49632397224: Android passed; iOS cancelled before compilation. Codemagic status unverified.

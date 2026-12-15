@@ -64,3 +64,34 @@ dashboard,,button,dashboard_home_btn_activity,accessibility id,dashboard_home_bt
 dashboard,,button,dashboard_home_btn_profile,id,dashboard_home_btn_profile,tap,settings,android
 settings,,toggle,settings_appearance_toggle_dark,id,settings_appearance_toggle_dark,tap;verify,,android
 settings,,toggle,settings_appearance_toggle_dark,accessibility id,settings_appearance_toggle_dark,tap;verify,,ios
+onboarding,,control or label,onboarding_splash_brand,accessibility id,onboarding_splash_brand,verify,,ios
+onboarding,,control or label,onboarding_intro_btn_skip,accessibility id,onboarding_intro_btn_skip,tap;verify,,ios
+onboarding,,control or label,onboarding_intro_btn_continue,accessibility id,onboarding_intro_btn_continue,tap;verify,,ios
+onboarding,,dynamic element,onboarding_intro_title_{index},accessibility id,onboarding_intro_title_{index},verify,,ios
+account,,control or label,account_demo_input_alias,accessibility id,account_demo_input_alias,input;verify,,ios
+account,,control or label,account_demo_code,accessibility id,account_demo_code,verify,,ios
+account,,control or label,account_demo_input_code,accessibility id,account_demo_input_code,input;verify,,ios
+account,,control or label,account_demo_btn_verify,accessibility id,account_demo_btn_verify,tap;verify,,ios
+account,,control or label,account_demo_btn_register,accessibility id,account_demo_btn_register,tap;verify,,ios
+account,,control or label,account_demo_btn_login,accessibility id,account_demo_btn_login,tap;verify,,ios
+account,,control or label,account_demo_btn_biometrics,accessibility id,account_demo_btn_biometrics,tap;verify,,ios
+account,,control or label,account_demo_btn_recover,accessibility id,account_demo_btn_recover,tap;verify,,ios
+account,,control or label,account_demo_btn_guest,accessibility id,account_demo_btn_guest,tap;verify,,ios
+account,,control or label,account_demo_error,accessibility id,account_demo_error,verify,,ios
+dashboard,,control or label,dashboard_btn_notifications,accessibility id,dashboard_btn_notifications,tap;verify,,ios
+dashboard,,control or label,dashboard_goal_progress,accessibility id,dashboard_goal_progress,verify,,ios
+dashboard,,control or label,dashboard_goal_target,accessibility id,dashboard_goal_target,tap;verify,,ios
+dashboard,,control or label,dashboard_goal_btn_save,accessibility id,dashboard_goal_btn_save,tap;verify,,ios
+dashboard,,control or label,dashboard_recommendation_text,accessibility id,dashboard_recommendation_text,verify,,ios
+notifications,,control or label,notifications_filter_unread,accessibility id,notifications_filter_unread,tap;verify,,ios
+notifications,,control or label,notifications_btn_read_all,accessibility id,notifications_btn_read_all,tap;verify,,ios
+notifications,,control or label,notifications_btn_local_alerts,accessibility id,notifications_btn_local_alerts,tap;verify,,ios
+notifications,,dynamic element,notifications_receipt_{recordId},accessibility id,notifications_receipt_{recordId},tap;verify,,ios
+activity,,control or label,activity_analytics_chart,accessibility id,activity_analytics_chart,verify,,ios
+activity,,control or label,activity_filter_category,accessibility id,activity_filter_category,tap;verify,,ios
+activity,,control or label,activity_receipt_btn_share,accessibility id,activity_receipt_btn_share,tap;verify,,ios
+settings,,control or label,settings_profile_input_name,accessibility id,settings_profile_input_name,input;verify,,ios
+settings,,control or label,settings_profile_btn_save,accessibility id,settings_profile_btn_save,tap;verify,,ios
+settings,,control or label,settings_appearance_toggle_system,accessibility id,settings_appearance_toggle_system,tap;verify,,ios
+settings,,control or label,settings_profile_btn_lock,accessibility id,settings_profile_btn_lock,tap;verify,,ios
+marketplace,,control or label,marketplace_sort_price,accessibility id,marketplace_sort_price,tap;verify,,ios
