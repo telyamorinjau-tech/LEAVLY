@@ -2,42 +2,40 @@ import SwiftUI
 import Combine
 import WatchConnectivity
 @MainActor final class LeavlyWatchModel:NSObject,ObservableObject,WCSessionDelegate{
-    @Published var available:Int?
+    @Published var hours:Int?
     @Published var goal:Int?
     @Published var wallet:String?
     @Published var updated:Date?
-    override init(){
-        super.init()
-        if WCSession.isSupported(){WCSession.default.delegate=self;WCSession.default.activate()}
+    @Published var connection="Connect your iPhone"
+    override init(){super.init();if WCSession.isSupported(){WCSession.default.delegate=self;WCSession.default.activate()}}
+    func refresh(){
+        guard WCSession.isSupported(),WCSession.default.activationState == .activated,WCSession.default.isReachable else{connection="Phone disconnected";hours=nil;wallet=nil;return}
+        connection="Refreshing…";WCSession.default.sendMessage(["refresh":true],replyHandler:nil,errorHandler:{_ in Task{@MainActor in self.connection="Connection unavailable"}})
     }
-    nonisolated func session(_ session:WCSession,activationDidCompleteWith activationState:WCSessionActivationState,error:(any Error)?){
-        consume(session.receivedApplicationContext)
-    }
+    nonisolated func session(_ session:WCSession,activationDidCompleteWith activationState:WCSessionActivationState,error:(any Error)?){consume(session.receivedApplicationContext)}
     nonisolated func session(_ session:WCSession,didReceiveApplicationContext applicationContext:[String:Any]){consume(applicationContext)}
-    nonisolated private func consume(_ snapshot:[String:Any]){
-        let hours=snapshot["available"] as? Int
-        let goal=snapshot["goal"] as? Int
-        let wallet=snapshot["wallet"] as? String
-        let timestamp=snapshot["updated"] as? Double
-        Task{@MainActor in self.available=hours;self.goal=goal;self.wallet=wallet;self.updated=timestamp.map{Date(timeIntervalSince1970:$0)}}
+    nonisolated private func consume(_ s:[String:Any]){
+        let hours=s["hours"] as? Int,goal=s["goal"] as? Int,wallet=s["wallet"] as? String,date=(s["updated"] as? Double).map{Date(timeIntervalSince1970:$0)}
+        Task{@MainActor in self.hours=hours;self.goal=goal;self.wallet=wallet;self.updated=date;self.connection=hours==nil ? "Sharing disabled":"Last balance received"}
     }
 }
 @main struct LeavlyWatchApp:App{
     @StateObject private var vm=LeavlyWatchModel()
-    var body:some Scene{
-        WindowGroup{
+    var body:some Scene{WindowGroup{
+        TimelineView(.periodic(from:.now,by:1)){context in
             ScrollView{
-                VStack(alignment:.leading,spacing:10){
-                    Label("LEAVLY demo",systemImage:"leaf.fill").font(.headline)
-                    if let hours=vm.available{
-                        Text("\(hours) h").font(.title.bold())
-                        Text("Available PTO").font(.caption)
-                        if let goal=vm.goal{ProgressView(value:min(Double(max(0,hours))/Double(max(1,goal)),1));Text("Goal \(goal) h").font(.caption2)}
-                        if let wallet=vm.wallet{Text(wallet).font(.headline);Text("Demo wallet").font(.caption)}
-                        if let updated=vm.updated{Text(updated,style:.relative).font(.caption2)}
-                    }else{Text("Open LEAVLY on your paired iPhone to sync sample data.").font(.caption)}
+                VStack(spacing:8){
+                    Text("leavly.").font(.headline).foregroundStyle(.mint)
+                    if let hours=vm.hours,let date=vm.updated,context.date.timeIntervalSince(date)>=0,context.date.timeIntervalSince(date)<600{
+                        Text("\(hours) h PTO").font(.title.bold())
+                        if let wallet=vm.wallet{Text(wallet)}
+                        if let goal=vm.goal,goal>0{ProgressView(value:min(Double(hours)/Double(goal),1));Text("Goal \(goal) h").font(.caption)}
+                        Text("Demo · synced").font(.caption2)
+                    }else{Text("Balances hidden");Text("Enable watch sharing on your iPhone.").font(.caption2)}
+                    Button("Refresh"){vm.refresh()}
+                    Text(vm.connection).font(.caption2)
                 }
             }
         }
-    }
+    }}
 }

@@ -5,6 +5,7 @@ struct LeavlyProfileView:View{
     @AppStorage("leavly.biometricLock") private var biometricLock=false
     @AppStorage("leavly.widgetShare") private var widgetShare=false
     @AppStorage("leavly.watchShare") private var watchShare=false
+    @AppStorage("leavly.liveActivityShare") private var liveActivityShare=false
     @State private var auth=LeavlyAccountViewModel()
     @AppStorage("leavly.systemAppearance") private var systemAppearance=false
     var body:some View{
@@ -21,6 +22,7 @@ struct LeavlyProfileView:View{
             if !auth.error.isEmpty{Text(auth.error).font(.caption)}
             Toggle("Show balances in widgets",isOn:$widgetShare).accessibilityIdentifier("settings_widget_share").onChange(of:widgetShare){_,_ in LeavlyCompanionSync.shared.publish(state:vm.state,goal:vm.profile.goalHours)}
             Toggle("Sync balances to Apple Watch",isOn:$watchShare).accessibilityIdentifier("settings_wear_share").onChange(of:watchShare){_,_ in LeavlyCompanionSync.shared.publish(state:vm.state,goal:vm.profile.goalHours)}
+            Toggle("Show demo exchange status on Lock Screen",isOn:$liveActivityShare).onChange(of:liveActivityShare){_,enabled in if !enabled{LeavlyLiveActivity.clear()}}.accessibilityIdentifier("settings_live_activity")
             Button("Sign out of demo"){NotificationCenter.default.post(name:Notification.Name("leavly.signOut"),object:nil)}.leavlyButton().accessibilityIdentifier("settings_account_btn_sign_out")
         }.onAppear{name=vm.profile.displayName}.onChange(of:vm.state.current){_,_ in name=vm.profile.displayName}
     }

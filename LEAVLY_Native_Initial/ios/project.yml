@@ -11,9 +11,14 @@ targets:
     dependencies:
       - target: LEAVLYWidget
         embed: true
+    info:
+      path: Generated/LEAVLY-Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [leavly]
     type: application
     platform: iOS
-    sources: [LEAVLY]
+    sources: [LEAVLY, Shared]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leavly.demo
@@ -23,6 +28,7 @@ targets:
         CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: LEAVLY
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your local LEAVLY demo profile.
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -30,7 +36,7 @@ targets:
   LEAVLYWidget:
     type: app-extension
     platform: iOS
-    sources: [LEAVLYWidget]
+    sources: [LEAVLYWidget, Shared]
     info:
       path: LEAVLYWidget/Info.plist
       properties:

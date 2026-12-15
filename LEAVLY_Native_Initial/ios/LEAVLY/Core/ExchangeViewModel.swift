@@ -38,6 +38,7 @@ import UserNotifications
                     next.notices=Array((next.notices+events.filter{!ids.contains($0.id)}).suffix(200))
                 }
                 successCount += 1
+                LeavlyLiveActivity.show()
                 if profile.alerts{
                     for notice in events where notice.employee==state.current{
                         let content=UNMutableNotificationContent();content.title=notice.title;content.body=notice.body;content.sound = .default;content.userInfo=["destination":notice.destination,"employee":notice.employee]
