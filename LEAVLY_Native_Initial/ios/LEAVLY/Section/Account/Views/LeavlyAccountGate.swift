@@ -32,7 +32,7 @@ struct LeavlyAccountGate<Content:View>:View{
     private func signOut(){
         activeEmployee="";unlocked=false
         LeavlyCompanionSync.shared.clear()
-        NotificationCenter.default.post(name:Notification.Name("leavly.disableRemote"),object:nil)
+        LeavlyRemotePush.shared.disable()
     }
     private var testMode:Bool{
         #if DEBUG
