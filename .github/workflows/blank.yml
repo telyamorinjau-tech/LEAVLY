@@ -30,7 +30,7 @@ jobs:
 
       - name: Align Android dependencies
         run: |
-          sed -i 's/compileSdk = 37/compileSdk = 36/g; s/2026.12.00/2026.05.01/g; s/material3:material3:1.5.0/material3:material3:1.4.0/g' LEAVLY_Native_Initial/android/app/build.gradle.kts LEAVLY_Native_Initial/android/wear/build.gradle.kts
+          sed -i 's/compileSdk = 37/compileSdk = 36/g' LEAVLY_Native_Initial/android/app/build.gradle.kts LEAVLY_Native_Initial/android/wear/build.gradle.kts
 
       - name: Configure Firebase
         env:
