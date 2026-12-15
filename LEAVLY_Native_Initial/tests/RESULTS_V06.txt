@@ -1,0 +1,5 @@
+Local Kotlin: existing transaction 19, appearance 10, onboarding 12, new premium rules 27 = 68 assertions passed.
+Kotlin compiler PSI: 31 Android Kotlin files parsed, 0 syntax errors.
+XML parser: 14 Android XML files parsed.
+Locator registry: 123 entries (82 retained + 41 new).
+Not run: Gradle Android/Wear build, dependency resolution, Appium/device tests, Firebase sender delivery, Figma parity, live authentication or real money/payroll integration. Syntax checks do not establish compilation or correct rendering.

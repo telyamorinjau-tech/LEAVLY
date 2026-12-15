@@ -31,3 +31,23 @@ def test_dashboard(driver):
         enter_android_demo(d)
     assert "80" in element(d,ios,"dashboard_home_pto_balance").text
     assert element(d,ios,"dashboard_home_wallet_balance").is_displayed()
+
+@pytest.mark.skipif(os.getenv('PLATFORM','android').lower()=='ios', reason='Android v0.4 only')
+def test_premium_navigation(driver):
+    d,ios=driver
+    enter_android_demo(d)
+    element(d,False,'dashboard_notifications').click()
+    assert element(d,False,'notifications_mark_all').is_displayed()
+    element(d,False,'notifications_filter_market').click()
+    element(d,False,'navigation_main_tab_dashboard').click()
+    def scroll_to(identifier):
+        return d.find_element(AppiumBy.ANDROID_UIAUTOMATOR, 'new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("'+identifier+'"))')
+    scroll_to('dashboard_goals').click()
+    field=element(d,False,'goals_target_input');field.send_keys('100')
+    d.hide_keyboard()
+    element(d,False,'goals_save').click()
+    assert element(d,False,'goals_progress').is_displayed()
+    element(d,False,'navigation_main_tab_dashboard').click()
+    scroll_to('dashboard_analytics').click()
+    element(d,False,'analytics_balance_wallet').click()
+    assert element(d,False,'analytics_balance_sample_0').is_displayed()

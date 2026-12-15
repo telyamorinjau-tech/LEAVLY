@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="#142A38">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LEAVLY · DEMO" android:textColor="#53F4AC" android:textSize="12sp"/>
+    <TextView android:id="@+id/widget_pto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Balances hidden" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="24sp"/>
+    <TextView android:id="@+id/widget_wallet" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open LEAVLY to view" android:textColor="#FFFFFF" android:textSize="16sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"><Button android:id="@+id/widget_open" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="Open"/><Button android:id="@+id/widget_market" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="Market"/></LinearLayout>
+</LinearLayout>

@@ -1,0 +1,5 @@
+Build 7 source validation
+Kotlin smoke suites recompiled from current source: 19 transaction + 10 appearance + 12 demo enrollment + 27 premium rule assertions = 68 passed.
+Kotlin compiler PSI: 32 Android/Wear Kotlin files, zero syntax errors.
+XML parser: 14 files parsed. Locator registry: 123 entries; launch_splash retained.
+No Android SDK/Gradle build, dependency resolution, splash rendering, Appium, phone or watch runtime tests performed here. All Build 6 release gates remain open. Remote push requires configured Firebase and sender; real employee authentication remains outstanding.

@@ -2,8 +2,6 @@ package com.leavly.demo.section.onboarding
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -32,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.leavly.demo.R
 import com.leavly.demo.ui.*
-import kotlinx.coroutines.delay
 
 private enum class Stage { WELCOME, INTRO, ACCOUNT, CONSENT }
 private data class Slide(val kicker: String, val title: String, val detail: String, val metric: String, val unit: String)
@@ -45,18 +42,6 @@ private val slides = listOf(
 @Composable private fun BrandMark(size: Int = 128, alpha: Float = 1f, scale: Float = 1f) {
     Box(Modifier.size(size.dp).scale(scale).alpha(alpha).background(Brush.radialGradient(listOf(Color(0xFF164A40), Ink)), CircleShape), contentAlignment = Alignment.Center) {
         Image(painterResource(R.drawable.leavly_logo), contentDescription = "LEAVLY", modifier = Modifier.fillMaxSize(.86f))
-    }
-}
-
-@Composable fun LaunchAnimation(onFinished: () -> Unit) {
-    val a = remember { Animatable(0f) }
-    val finish by rememberUpdatedState(onFinished)
-    LaunchedEffect(Unit) { a.animateTo(1f, tween(540)); delay(180); finish() }
-    Box(Modifier.fillMaxSize().background(Ink).systemBarsPadding().testTag("launch_splash"), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            BrandMark(164, a.value, .82f + .18f * a.value)
-            Text("leavly.", Modifier.alpha(a.value), color = Mint, fontWeight = FontWeight.ExtraBold, fontSize = 48.sp, letterSpacing = (-2).sp)
-        }
     }
 }
 

@@ -1116,5 +1116,589 @@
     ],
     "targetScreenId": null,
     "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_notifications",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_notifications",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "notifications",
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_goals",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_goals",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "goals",
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "dashboard_analytics",
+    "locatorStrategy": "id",
+    "locatorValue": "dashboard_analytics",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "analytics",
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_mark_all",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_mark_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "goals",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "goals_target_input",
+    "locatorStrategy": "id",
+    "locatorValue": "goals_target_input",
+    "supportedActions": [
+      "input",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "goals",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "goals_save",
+    "locatorStrategy": "id",
+    "locatorValue": "goals_save",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "goals",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "goals_clear",
+    "locatorStrategy": "id",
+    "locatorValue": "goals_clear",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "goals",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "goals_progress",
+    "locatorStrategy": "id",
+    "locatorValue": "goals_progress",
+    "supportedActions": [
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_balance_pto",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_balance_pto",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_balance_wallet",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_balance_wallet",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_balance_sample_{index}",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_balance_sample_{index}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_all",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "dashboard",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "recommendations_open_market",
+    "locatorStrategy": "id",
+    "locatorValue": "recommendations_open_market",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "marketplace",
+    "platform": "android"
+  },
+  {
+    "screenId": "auth",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_biometric_unlock",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_biometric_unlock",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "auth",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "auth_biometric_sign_out",
+    "locatorStrategy": "id",
+    "locatorValue": "auth_biometric_sign_out",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "onboarding",
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_biometric_lock",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_biometric_lock",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_lock_now",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_lock_now",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": "auth",
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_copy_push_token",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_copy_push_token",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_open_{noticeId}",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_open_{noticeId}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_dismiss_{noticeId}",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_dismiss_{noticeId}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "activity",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "activity_details_{receiptId}",
+    "locatorStrategy": "id",
+    "locatorValue": "activity_details_{receiptId}",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "activity",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "activity_receipt_share",
+    "locatorStrategy": "id",
+    "locatorValue": "activity_receipt_share",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_filter_all",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_filter_all",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_filter_transactions",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_filter_transactions",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_filter_market",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_filter_market",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "notifications",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "notifications_filter_account",
+    "locatorStrategy": "id",
+    "locatorValue": "notifications_filter_account",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_purchases",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_purchases",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_listings",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_listings",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_cancellations",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_cancellations",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_payments",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_payments",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "analytics",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "analytics_filter_donations",
+    "locatorStrategy": "id",
+    "locatorValue": "analytics_filter_donations",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_native_notifications",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_native_notifications",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_notify_Transactions",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_notify_Transactions",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_notify_Market",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_notify_Market",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_notify_Account",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_notify_Account",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_remote_notifications",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_remote_notifications",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_widget_share",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_widget_share",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "settings_wear_share",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_wear_share",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "marketplace_sort_recent",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_sort_recent",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "marketplace_sort_price",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_sort_price",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "marketplace",
+    "nodeId": null,
+    "elementType": "control or label",
+    "automationId": "marketplace_sort_hours",
+    "locatorStrategy": "id",
+    "locatorValue": "marketplace_sort_hours",
+    "supportedActions": [
+      "tap",
+      "verify"
+    ],
+    "targetScreenId": null,
+    "platform": "android"
+  },
+  {
+    "screenId": "settings",
+    "nodeId": "",
+    "elementType": "button",
+    "automationId": "settings_copy_push_token",
+    "locatorStrategy": "id",
+    "locatorValue": "settings_copy_push_token",
+    "supportedActions": "tap",
+    "targetScreenId": "",
+    "platform": "android"
   }
 ]
