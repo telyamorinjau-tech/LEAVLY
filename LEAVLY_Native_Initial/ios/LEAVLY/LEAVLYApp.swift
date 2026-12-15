@@ -3,7 +3,7 @@ import SwiftUI
     @AppStorage("leavly.dark") private var dark=true
     @State private var vm:ExchangeViewModel?
     @State private var errorMessage:String?
-    var body:some Scene{WindowGroup{Group{if let vm{RootView(vm:vm)}else if let errorMessage{ContentUnavailableView("Unable to open demo",systemImage:"exclamationmark.triangle",description:Text(errorMessage))}else{ProgressView().task{do{vm=try ExchangeViewModel(service:SwiftDataService())}catch{errorMessage=error.localizedDescription}}}}.tint(dark ? leavlyMint : leavlyTeal).preferredColorScheme(dark ? .dark : .light)}}
+    var body:some Scene{WindowGroup{Group{if let vm{LeavlyLaunchView { RootView(vm:vm) }}else if let errorMessage{ContentUnavailableView("Unable to open demo",systemImage:"exclamationmark.triangle",description:Text(errorMessage))}else{ProgressView().task{do{vm=try ExchangeViewModel(service:SwiftDataService())}catch{errorMessage=error.localizedDescription}}}}.tint(dark ? leavlyMint : leavlyTeal).preferredColorScheme(dark ? .dark : .light)}}
 }
 struct RootView:View{
  @Bindable var vm:ExchangeViewModel

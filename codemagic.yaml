@@ -1,6 +1,6 @@
 workflows:
   leavly-ios-simulator:
-    name: LEAVLY iOS v0.3.0
+    name: LEAVLY iOS v0.4.0
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
@@ -18,6 +18,6 @@ workflows:
           cd "$CM_BUILD_DIR/LEAVLY_Native_Initial/ios"
           xcodebuild -project LEAVLY.xcodeproj -scheme LEAVLY -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir -p "$CM_BUILD_DIR/artifacts"
-          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.3.0.zip"
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/LEAVLY.app "$CM_BUILD_DIR/artifacts/LEAVLY-iOS-v0.4.0.zip"
     artifacts:
       - artifacts/*.zip

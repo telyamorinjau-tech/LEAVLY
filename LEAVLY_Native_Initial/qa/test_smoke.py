@@ -10,6 +10,8 @@ from selenium.webdriver.support import expected_conditions as EC
 def driver():
     ios=os.getenv("PLATFORM", "android").lower()=="ios"
     options=(XCUITestOptions() if ios else UiAutomator2Options()).load_capabilities({"platformName":"iOS" if ios else "Android", "appium:automationName":"XCUITest" if ios else "UiAutomator2", "appium:app":os.environ["APP_PATH"], "appium:udid":os.environ["DEVICE_UDID"], "appium:noReset":False})
+    if ios:
+        options.set_capability("appium:processArguments", {"args":["--leavly-ui-test"],"env":{}})
     d=webdriver.Remote(os.getenv("APPIUM_URL","http://127.0.0.1:4723"),options=options)
     yield d,ios
     d.quit()
